@@ -70,12 +70,12 @@ input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--linha);bo
 .form2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn-app{width:100%;margin-top:14px;background:linear-gradient(135deg,var(--roxo2),var(--roxo));color:#fff;font-weight:900;padding:14px;border-radius:14px}
 .btn-sec{width:100%;margin-top:10px;background:#fff;color:var(--roxo);border:2px solid var(--roxo);font-weight:900;padding:12px;border-radius:14px}
-.item{display:flex;gap:10px;align-items:center;border:1px solid var(--linha);border-radius:16px;padding:12px;margin-bottom:10px;background:#fff}
-.item .info{flex:1;min-width:0}
+.item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--linha);border-radius:16px;padding:12px;margin-bottom:10px;background:#fff}
+.item .info{flex:1 1 150px;min-width:0}
 .item b{display:block}
 .item small{color:var(--muted)}
-.acoes{display:flex;gap:6px;flex-wrap:wrap}
-.acoes button{font-size:12px;font-weight:900;padding:7px 11px;border-radius:10px}
+.acoes{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-left:auto}
+.acoes button{white-space:nowrap;font-size:12px;font-weight:900;padding:7px 11px;border-radius:10px}
 .b-usei{background:#DCFCE7;color:#166534}.b-troca{background:#EDE9FE;color:var(--roxo-esc)}.b-del{background:#FEE2E2;color:#991B1B}
 .vazio{color:var(--muted);text-align:center;padding:18px;border:1.5px dashed var(--linha);border-radius:16px}
 .dica{background:linear-gradient(145deg,var(--azul),var(--roxo-esc));color:#fff;border-radius:20px;padding:20px;margin-top:18px}
@@ -114,7 +114,7 @@ footer .logo-redonda{width:66px;height:auto}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:var(--azul);color:#fff;font-weight:800;padding:14px 20px;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
 .toast.mostra{transform:translate(-50%,0)}
 @media(max-width:860px){.hero-grid,.app-grid,.sobre-grid{grid-template-columns:1fr}.grid3,.grid4{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.phone{margin:0}.nav{flex-wrap:wrap}.nav nav{order:3;width:100%;margin-left:0;gap:10px 14px;padding:4px 0 6px}.nav nav a{font-size:13px}.hero .logo-redonda{width:138px;height:auto}}
-@media(max-width:520px){.grid3,.grid4{grid-template-columns:1fr}.form2{grid-template-columns:1fr}}
+@media(max-width:520px){.grid3,.grid4{grid-template-columns:1fr}.item .info{flex-basis:100%}.acoes{flex-wrap:nowrap;margin-left:0;width:100%}.acoes button{font-size:11px;padding:7px 8px}.acoes .selo{padding:3px 7px}.form2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -404,7 +404,7 @@ function selo(d){if(d<0)return["s-vermelho","venceu há "+(-d)+"d"];if(d===0)ret
 function render(){
   S.itens.sort((a,b)=>a.validade.localeCompare(b.validade));
   $("itens").innerHTML=S.itens.length?S.itens.map((it,i)=>{const d=diasAte(it.validade),[cls,txt]=selo(d);
-    return `<div class="item"><div class="info"><b>${esc(it.nome)}</b><small>Validade ${it.validade.split("-").reverse().join("/")} · ${fmt(it.valor)}</small></div><span class="selo ${cls}">${txt}</span><div class="acoes"><button class="b-usei" data-usei="${i}">Usei ✓</button><button class="b-troca" data-troca="${i}">Troca ⇄</button><button class="b-del" data-del="${i}">Excluir</button></div></div>`}).join("")
+    return `<div class="item"><div class="info"><b>${esc(it.nome)}</b><small>Validade ${it.validade.split("-").reverse().join("/")} · ${fmt(it.valor)}</small></div><div class="acoes"><button class="b-usei" data-usei="${i}">Usei ✓</button><button class="b-troca" data-troca="${i}">Troca ⇄</button><button class="b-del" data-del="${i}">Excluir</button><span class="selo ${cls}">${txt}</span></div></div>`}).join("")
     :`<div class="vazio">Despensa vazia. Adicione o primeiro produto ao lado. 🛒</div>`;
   $("lista").innerHTML=S.lista.length?S.lista.map((x,i)=>`<li><input type="checkbox" data-lista="${i}"><span>${esc(x)}</span></li>`).join(""):`<li style="color:var(--muted)">Nada faltando. 🎉</li>`;
   $("vizinhos").innerHTML=S.vizinhos.length?S.vizinhos.map((v,i)=>`<div class="item"><div class="info"><b>${esc(v.item)}</b><small>${esc(v.nome)} · ${esc(v.dist)} · ${esc(v.vence)}</small></div><div class="acoes"><button class="b-troca" data-quero="${i}">Quero</button></div></div>`).join("")
