@@ -58,6 +58,7 @@ h2{font-size:clamp(27px,4vw,38px);font-weight:950;color:var(--azul);line-height:
 .ad{border:2px dashed #C4B5FD;background:#FBF9FF;border-radius:18px;padding:18px;text-align:center;color:var(--muted);margin:26px 0}
 .ad b{display:block;color:var(--roxo-esc);letter-spacing:.08em;font-size:12px;text-transform:uppercase}
 .ad small{display:block;margin-top:4px}
+.entrada{background:radial-gradient(500px 300px at 80% 0,#7C3AED,transparent),linear-gradient(160deg,#2E1065,#4C1D95);color:#fff;border-radius:24px;padding:22px;margin-bottom:18px;text-align:center}.entrada-logo{width:240px;max-width:78%;height:auto}.poti{display:block;margin:6px auto 0;width:300px;max-width:88%;height:auto}.poti-nome{display:inline-block;background:#7C3AED;padding:4px 38px;border-radius:999px;font-weight:950;font-size:22px;margin-top:-36px;position:relative}.entrada-botoes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.entrada-botoes a{background:#EDE9FE;color:#2E1065;border-radius:20px;padding:18px;font-weight:900;font-size:18px}.entrada-botoes span{display:block;font-size:30px}
 .appbox{background:#fff;border:1px solid var(--linha);border-radius:28px;padding:24px;box-shadow:0 22px 50px rgba(76,29,149,.12)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
 .stat{background:var(--fundo);border:1px solid var(--linha);border-radius:18px;padding:14px;text-align:center}
@@ -192,14 +193,15 @@ footer .logo-redonda{width:66px;height:auto}
     <h2>Use pelo site</h2>
     <p class="sub">Teste agora: adicione um produto, marque “Usei”, ofereça na Troca e peça autorização para conversar no chat. Seus dados ficam salvos neste aparelho (navegador) — nada é enviado para servidor nesta versão de lançamento.</p>
     <div class="appbox">
-      <div class="stats">
+      <div class="entrada"><img class="entrada-logo" src="logo-poti-carrinho.png" alt="Olha a Data — batata no carrinho de mercado"><img class="poti" src="poti-acenando.png" alt="Poti, a batata acenando"><span class="poti-nome">Poti</span><div class="entrada-botoes"><a href="#validades"><span>🔔</span>Validades</a><a href="#compras"><span>🛒</span>Compras</a><a href="#dicas"><span>💡</span>Dicas</a><a href="#economia"><span>🍃</span>Economia</a></div></div>
+      <div class="stats" id="economia">
         <div class="stat"><b id="st-vencendo">0</b><span>vencendo em até 7 dias</span></div>
         <div class="stat"><b id="st-economia">R$ 0,00</b><span>economizado usando a tempo</span></div>
         <div class="stat"><b id="st-pontos">0</b><span>pontos de troca</span></div>
         <div class="stat"><b id="st-lista">0</b><span>itens na próxima lista</span></div>
       </div>
       <div class="app-grid">
-        <div class="painel">
+        <div class="painel" id="validades">
           <h3>➕ Adicionar produto</h3>
           <label for="f-nome">Produto</label>
           <input id="f-nome" placeholder="Ex.: Iogurte natural" autocomplete="off">
@@ -210,7 +212,7 @@ footer .logo-redonda{width:66px;height:auto}
           <button class="btn-app" id="btn-add">Adicionar e acompanhar</button>
           <button class="btn-sec" id="btn-scan">🧾 Escanear nota (demonstração)</button>
           <p style="font-size:12px;color:var(--muted);margin-top:8px">A demonstração adiciona itens de exemplo. A leitura real da nota fiscal (QR Code da NFC-e) está em preparação.</p>
-          <div class="dica">
+          <div class="dica" id="dicas">
             <h3>💡 Dica do dia</h3>
             <b id="dica-titulo"></b>
             <ol id="dica-passos"></ol>
@@ -221,7 +223,7 @@ footer .logo-redonda{width:66px;height:auto}
         <div class="painel">
           <h3>⏰ Minha despensa — vence primeiro no topo</h3>
           <div id="itens"></div>
-          <h3 style="margin-top:20px">🛒 Próxima lista de compras</h3>
+          <h3 id="compras" style="margin-top:20px">🛒 Próxima lista de compras</h3>
           <ul class="lista" id="lista"></ul>
           <div class="chat-form" style="margin-top:10px">
             <input id="lista-novo" placeholder="Adicionar à lista…" autocomplete="off">
