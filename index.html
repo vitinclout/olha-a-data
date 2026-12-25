@@ -124,6 +124,72 @@ footer .logo-redonda{width:66px;height:auto}
 .toast.mostra{transform:translate(-50%,0)}
 @media(max-width:860px){.hero-grid,.app-grid,.sobre-grid{grid-template-columns:1fr}.grid3,.grid4{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.phone{margin:0}.nav{flex-wrap:wrap}.nav nav{order:3;width:100%;margin-left:0;gap:10px 14px;padding:4px 0 6px}.nav nav a{font-size:13px}.hero .logo-redonda{width:138px;height:auto}}
 @media(max-width:520px){.grid3,.grid4{grid-template-columns:1fr}.item .info{flex-basis:100%}.acoes{flex-wrap:nowrap;margin-left:0;width:100%}.acoes button{font-size:11px;padding:7px 8px}.acoes .selo{padding:3px 7px}.form2{grid-template-columns:1fr}}
+
+/* ===== REPAGINAÇÃO 4K / MOVIMENTO ===== */
+:root{--lima:#A3E635;--rosa:#EC4899;--ciano:#22D3EE;--sol:#FACC15}
+body{background:radial-gradient(900px 500px at 10% 0,#EDE9FE,transparent),radial-gradient(800px 500px at 100% 20%,#CFFAFE,transparent),#F8F5FF;overflow-x:hidden}
+.wrap{max-width:1280px}
+header{background:rgba(11,18,48,.88);box-shadow:0 10px 40px rgba(11,18,48,.35)}
+.nav .logo-redonda{width:64px;animation:flutua 3.2s ease-in-out infinite}
+.qr-top-btn{background:linear-gradient(135deg,var(--lima),#22C55E)!important;color:#052E16!important;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(34,197,94,.45);animation:pulso 1.8s infinite}
+@keyframes flutua{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes desliza{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes brilho{from{background-position:0% 50%}to{background-position:200% 50%}}
+@keyframes sobe{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;padding:56px 0 64px;background:radial-gradient(700px 420px at 88% 0,rgba(236,72,153,.55),transparent 60%),radial-gradient(700px 420px at 5% 100%,rgba(34,211,238,.4),transparent 60%),linear-gradient(145deg,#070D2B,#2E1065 55%,#6D28D9)}
+.hero:before,.hero:after{content:"🥦 🍌 🥛 🧀 🍎 🥕";position:absolute;font-size:34px;letter-spacing:26px;opacity:.16;white-space:nowrap;animation:desliza 26s linear infinite}
+.hero:before{top:14px;left:0}.hero:after{bottom:10px;left:0;animation-direction:reverse}
+.hero h1{font-size:clamp(48px,8vw,92px);letter-spacing:-.03em;background:linear-gradient(90deg,#fff,#DDD6FE,var(--sol),#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 5s linear infinite}
+.hero .logo-redonda{width:min(300px,72vw);animation:flutua 3.6s ease-in-out infinite}
+.slogan{font-size:clamp(22px,3.4vw,34px);color:var(--sol)}
+.hero-acoes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px;max-width:640px}
+.hero-acoes a{background:rgba(255,255,255,.96);color:#2E1065;border-radius:20px;padding:16px 8px;text-align:center;font-weight:950;box-shadow:0 16px 34px rgba(0,0,0,.28);transition:.2s}
+.hero-acoes a:hover{transform:translateY(-5px) scale(1.03)}
+.hero-acoes span{display:block;font-size:30px}
+.phone{border-radius:36px;transform:rotate(1.5deg);animation:flutua 4.5s ease-in-out infinite}
+.ticker{overflow:hidden;background:linear-gradient(90deg,var(--roxo),var(--rosa),var(--roxo));color:#fff;font-weight:950;padding:12px 0;transform:rotate(-.6deg) scale(1.02)}
+.ticker div{display:flex;gap:44px;width:max-content;white-space:nowrap;animation:desliza 18s linear infinite}
+.reveal{animation:sobe .7s both}
+.qr-box,.mahel-box{border-radius:30px;padding:28px;margin:28px 0;color:#fff;position:relative;overflow:hidden;box-shadow:0 28px 60px rgba(46,16,101,.3)}
+.qr-box{background:linear-gradient(135deg,#052E16,#166534 55%,#65A30D)}
+.mahel-box{background:linear-gradient(135deg,#000,#1C1503 55%,#7C5A03);border:2px solid #FACC15}
+.qr-grid,.mahel-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+.qr-box h2,.mahel-box h2{color:#fff}
+.qr-box p,.mahel-box p{color:#ECFDF5}
+.mahel-box p{color:#FEF3C7}
+.qr-tela{background:#fff;color:#052E16;border-radius:24px;padding:20px;text-align:center}
+.qr-mira{font-size:76px;line-height:1;animation:pulso 1.6s infinite}
+.qr-video{width:100%;max-height:300px;border-radius:18px;background:#000;display:none}
+.btn-qr,.btn-mahel{width:100%;margin-top:14px;padding:16px;border-radius:16px;font-weight:950;font-size:16px}
+.btn-qr{background:var(--lima);color:#052E16}.btn-mahel{background:linear-gradient(135deg,#FDE68A,#D97706);color:#1C1503}
+.qr-resultado{margin-top:12px;font-size:13px;word-break:break-all;background:#F0FDF4;border-radius:12px;padding:10px;display:none}
+.mahel-pontos{font-size:52px;font-weight:950;color:var(--sol)}
+.dicas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.dica-card{background:#fff;border-radius:24px;padding:22px;border-top:8px solid var(--roxo);box-shadow:0 16px 36px rgba(76,29,149,.12);transition:.2s}
+.dica-card:hover{transform:translateY(-6px) rotate(-.5deg)}
+.dica-card:nth-child(2){border-color:#22C55E}.dica-card:nth-child(3){border-color:var(--rosa)}
+.dica-card .num{width:42px;height:42px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font-weight:950;font-size:20px;margin-bottom:10px}
+.dica-card li{margin:6px 0 6px 18px;color:var(--muted)}
+.dica{border-radius:26px;background:linear-gradient(145deg,#2E1065,#7C3AED 60%,#EC4899)}
+.dica ol{list-style:none;margin-left:0;counter-reset:passo}
+.dica ol li{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px 10px 48px;margin:8px 0;position:relative}
+.dica ol li:before{counter-increment:passo;content:counter(passo);position:absolute;left:10px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--sol);color:#422006;display:grid;place-items:center;font-weight:950}
+.entrada{border-radius:32px}
+.entrada-logo{width:330px}.poti{animation:flutua 3s ease-in-out infinite}
+.entrada-botoes a{transition:.2s;box-shadow:0 14px 28px rgba(0,0,0,.22)}
+.entrada-botoes a:hover{transform:translateY(-5px) scale(1.02)}
+.fab-troca{position:fixed;right:16px;bottom:92px;z-index:90;background:linear-gradient(135deg,var(--rosa),var(--roxo));color:#fff;font-weight:950;padding:16px 20px;border-radius:999px;box-shadow:0 18px 42px rgba(124,58,237,.55);animation:pulso 1.7s infinite}
+.card{border-radius:26px;transition:.2s}.card:hover{transform:translateY(-5px)}
+@media(max-width:860px){.qr-grid,.mahel-grid,.dicas-grid{grid-template-columns:1fr}.hero-acoes{grid-template-columns:1fr 1fr}.fab-troca{bottom:104px;padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.mensagem-nos{max-width:560px;margin:0 0 24px;padding:18px;border:1.5px solid rgba(255,255,255,.38);border-radius:24px;background:rgba(255,255,255,.07);box-shadow:0 18px 42px rgba(0,0,0,.22);backdrop-filter:blur(10px)}
+.mensagem-nos label{margin:0 0 10px;color:#fff;font-size:18px;font-weight:950}
+.mensagem-nos textarea{min-height:96px;resize:vertical;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.45);border-radius:16px;outline:none}
+.mensagem-nos textarea::placeholder{color:rgba(255,255,255,.72)}
+.mensagem-nos textarea:focus{border-color:var(--sol);box-shadow:0 0 0 4px rgba(250,204,21,.18)}
+.mensagem-nos button{margin-top:12px;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,var(--sol),#F59E0B);color:#422006;font-weight:950;box-shadow:0 12px 28px rgba(245,158,11,.35)}
+.mensagem-nos button:hover{transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -137,7 +203,7 @@ footer .logo-redonda{width:66px;height:auto}
       <a href="#o-que-somos">O que somos</a>
       <a href="#baixe-o-app">Baixe o app</a>
       <a href="#use-pelo-site">Use pelo site</a>
-      <a href="#fale-conosco">Fale conosco</a>
+      <a href="#fale-conosco">Fale conosco</a><a class="qr-top-btn" href="#qr-notinha">📷 Ler QR da notinha</a>
     </nav>
   </div>
 </header>
@@ -145,7 +211,11 @@ footer .logo-redonda{width:66px;height:auto}
 <div class="hero" id="inicio">
   <div class="wrap hero-grid">
     <div>
-      <img class="logo-redonda" src="logo-transparente.png" alt="Logo Olha a Data">
+      <form class="mensagem-nos" id="form-mensagem-nos">
+        <label for="mensagem-nos">💬 Deixe sua mensagem para nós</label>
+        <textarea id="mensagem-nos" rows="3" placeholder="Escreva aqui sua dúvida, sugestão ou ideia…" required></textarea>
+        <button type="submit">Enviar mensagem</button>
+      </form>
       <h1>Olha a Data</h1>
       <div class="slogan">Você na frente</div>
       <p>Antes de vencer, a gente avisa. Cadastre o que comprou, receba o alerta na hora certa, pegue a Dica do dia, monte a próxima lista só com o que falta — e o que você não for usar, <b>troque com um vizinho</b> em vez de jogar fora.</p>
@@ -153,7 +223,7 @@ footer .logo-redonda{width:66px;height:auto}
         <a class="btn btn-roxo" href="#use-pelo-site">Usar o app grátis aqui</a>
         <a class="btn btn-claro" href="#como-funciona">Como funciona</a>
       </div>
-      <div class="badges">
+      <div class="hero-acoes"><a href="#validades"><span>🔔</span>Validades</a><a href="#compras"><span>🛒</span>Compras</a><a href="#dicas"><span>💡</span>Dicas</a><a href="#economia"><span>🍃</span>Economia</a></div><div class="badges">
         <span class="badge">🔔 Alerta antes de vencer</span>
         <span class="badge">💡 Dica do dia</span>
         <span class="badge">⇄ Troca com vizinhos</span>
@@ -171,6 +241,8 @@ footer .logo-redonda{width:66px;height:auto}
   </div>
 </div>
 
+<div class="ticker" aria-hidden="true"><div><span>🔔 NÃO DEIXA VENCER</span><span>⭐ 5 PONTOS POR TROCA</span><span>🧾 LEIA O QR DA NOTINHA</span><span>⇄ TROQUE COM VIZINHOS</span><span>🍃 ECONOMIZE TODO MÊS</span><span>🔔 NÃO DEIXA VENCER</span><span>⭐ 5 PONTOS POR TROCA</span><span>🧾 LEIA O QR DA NOTINHA</span><span>⇄ TROQUE COM VIZINHOS</span><span>🍃 ECONOMIZE TODO MÊS</span></div></div>
+<section id="qr-notinha" style="padding:28px 0 0"><div class="wrap"><div class="qr-box reveal"><div class="qr-grid"><div><h2>🧾 Chegou do mercado? Lê o QR da notinha</h2><p>Aponte a câmera para o QR Code da nota fiscal (NFC-e). O leitor abre aqui no topo do site, sem baixar nada. Depois confira os produtos e as validades antes de salvar.</p><p style="margin-top:10px;font-size:13px">Honesto: a leitura do código já tenta abrir pela câmera do aparelho; a importação automática completa dos itens da NFC-e está em preparação — hoje você confirma os itens no cadastro abaixo.</p></div><div class="qr-tela"><div class="qr-mira">▦</div><b>QR Code da notinha</b><video class="qr-video" id="qr-video" playsinline muted></video><button class="btn-qr" id="btn-qr">📷 Abrir câmera e ler QR</button><button class="btn-sec" id="btn-qr-demo">Ver demonstração com itens de exemplo</button><div class="qr-resultado" id="qr-resultado" role="status"></div></div></div></div></div></section>
 <div class="wrap">
   <div class="ad" data-ad-slot="topo"><b>Publicidade</b>Espaço publicitário em preparação<small>Anúncios só entram após aprovação da rede de anúncios e publicação no domínio oficial. Nenhuma receita é prometida.</small></div>
 </div>
@@ -232,7 +304,12 @@ footer .logo-redonda{width:66px;height:auto}
         </div>
       </div>
 
-      <div class="pontos">
+      <div class="dicas-grid" aria-label="Dicas rápidas e didáticas">
+<div class="dica-card"><div class="num">1</div><h3>👀 Olhe antes de guardar</h3><ul><li>O que vence antes fica na frente.</li><li>Não esconda atrás de outro produto.</li><li>Confira o selo vermelho primeiro.</li></ul></div>
+<div class="dica-card"><div class="num">2</div><h3>🍳 Use na ordem certa</h3><ul><li>Monte o cardápio pelo vencimento.</li><li>Congele antes de estragar.</li><li>Marque “Usei” e some a economia.</li></ul></div>
+<div class="dica-card"><div class="num">3</div><h3>⇄ Sobrou? Troque</h3><ul><li>Ofereça na Troca com vizinhos.</li><li>O chat só abre com autorização.</li><li>Confirmou? +5 pontos pra você.</li></ul></div></div>
+<div class="mahel-box" id="conectar-mahel"><div class="mahel-grid"><div><h2>⭐ Conectar com a MAHEL SYSTEMS</h2><p>Seus pontos do Olha a Data contam para a recompensa MAHEL: <b>500 pontos = 7 dias grátis de MAHEL PREMIUM</b>, sem cobrança automática.</p><p style="margin-top:8px;font-size:13px">Nesta versão, o e-mail fica salvo só neste aparelho e a sincronização automática de pontos está em preparação. Use o mesmo e-mail da sua conta MAHEL.</p><label for="mahel-email" style="color:#FEF3C7">E-mail da sua conta MAHEL</label><input id="mahel-email" type="email" placeholder="seu@email.com" autocomplete="email"><button class="btn-mahel" id="btn-mahel">Conectar e acompanhar meus pontos</button><p id="mahel-status" role="status" style="margin-top:10px;font-weight:800"></p></div><div style="text-align:center"><div class="mahel-pontos"><span id="mahel-pontos-num">0</span>/500</div><div class="barra"><i id="mahel-pontos-barra" style="width:0%"></i></div><p id="mahel-faltam">Faça trocas confirmadas e veja os pontos subirem aqui.</p><div class="ctas" style="justify-content:center"><a class="btn btn-claro" href="https://www.mahelsystems.com.br/" target="_blank" rel="noopener">Abrir MAHEL SYSTEMS</a></div></div></div></div>
+<div class="pontos">
         <h3>⭐ Meus pontos</h3>
         <div style="font-size:30px;font-weight:950"><span id="pontos-num">0</span>/500</div>
         <div class="barra"><i id="pontos-barra" style="width:0%"></i></div>
@@ -350,7 +427,7 @@ footer .logo-redonda{width:66px;height:auto}
         <p>Atendimento da MAHEL SYSTEMS / Olha a Data.</p>
         <div class="ctas"><a class="btn btn-roxo" href="https://wa.me/5521980201557?text=Ol%C3%A1!%20Vim%20pelo%20site%20Olha%20a%20Data." target="_blank" rel="noopener">(21) 98020-1557</a></div>
         <h3 style="margin-top:22px">✉️ E-mail</h3>
-        <p><a href="mailto:mahelsystems@gmail.com">mahelsystems@gmail.com</a></p>
+        <p><a href="mailto:mahelsystems@gmail.com">mahelsystems@gmail.com</a></p><p style="margin-top:14px">Olha a Data e MAHEL SYSTEMS · Criado por <b>VICTOR COSTA ALVES</b><br><a href="https://www.mahelsystems.com.br/" target="_blank" rel="noopener">www.mahelsystems.com.br</a></p>
       </div>
       <form class="card" id="form-contato">
         <h3>Enviar mensagem</h3>
@@ -389,7 +466,7 @@ footer .logo-redonda{width:66px;height:auto}
     </div>
   </div>
 </footer>
-<div class="toast" id="toast"></div>
+<a class="fab-troca" href="#troca" aria-label="Ir para Troca com vizinhos">⇄ Troca</a><div class="toast" id="toast"></div>
 
 <script>
 "use strict";
@@ -522,10 +599,44 @@ $("form-contato").addEventListener("submit",e=>{e.preventDefault();
   location.href="mailto:mahelsystems@gmail.com?subject="+encodeURIComponent("[Olha a Data] "+ass)+
     "&body="+encodeURIComponent("Nome: "+nome+"\n\n"+msg);
   toast("Abrindo seu e-mail com a mensagem pronta. ✉️")});
+$("form-mensagem-nos").addEventListener("submit",e=>{e.preventDefault();
+  const msg=$("mensagem-nos").value.trim();if(!msg)return;
+  window.open("https://wa.me/5521980201557?text="+encodeURIComponent("Olá! Vim pelo site Olha a Data. "+msg),"_blank","noopener");
+  toast("Abrindo o WhatsApp com sua mensagem pronta. 💬")});
 render();mostrarDica();
 </script>
 
-    <!-- cookie-lgpd -->
+    
+<script>
+(function(){
+ var email=document.getElementById('mahel-email'),status=document.getElementById('mahel-status');
+ try{email.value=localStorage.getItem('olha-mahel-email')||'';if(email.value)status.textContent='✅ Conectado neste aparelho: '+email.value;}catch(e){}
+ document.getElementById('btn-mahel').onclick=function(){var v=email.value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){status.textContent='Digite um e-mail válido da sua conta MAHEL.';return}
+  try{localStorage.setItem('olha-mahel-email',v)}catch(e){}
+  status.textContent='✅ E-mail salvo neste aparelho. Sincronização automática em preparação.';toast('MAHEL: e-mail conectado neste aparelho. ⭐')};
+ function sincronizar(){var n=document.getElementById('pontos-num').textContent;
+  document.getElementById('mahel-pontos-num').textContent=n;
+  document.getElementById('mahel-pontos-barra').style.width=document.getElementById('pontos-barra').style.width;
+  document.getElementById('mahel-faltam').textContent=document.getElementById('pontos-faltam').textContent;}
+ new MutationObserver(sincronizar).observe(document.getElementById('pontos-num'),{childList:true});sincronizar();
+ var video=document.getElementById('qr-video'),res=document.getElementById('qr-resultado'),stream=null;
+ function mostrar(t){res.style.display='block';res.textContent=t}
+ document.getElementById('btn-qr-demo').onclick=function(){document.getElementById('btn-scan').click();mostrar('Demonstração: itens de exemplo adicionados à despensa. Confira as validades abaixo.');document.getElementById('validades').scrollIntoView({behavior:'smooth'})};
+ document.getElementById('btn-qr').onclick=async function(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){mostrar('Este navegador não liberou a câmera aqui. Use o cadastro manual ou a demonstração.');return}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});video.srcObject=stream;video.style.display='block';await video.play();
+   if(!('BarcodeDetector' in window)){mostrar('Câmera aberta, mas este navegador não tem leitor de QR embutido. Confira o código e cadastre os itens abaixo.');return}
+   mostrar('Aponte para o QR Code da notinha…');
+   var detector=new BarcodeDetector({formats:['qr_code']});
+   (async function ler(){if(!stream)return;try{var codes=await detector.detect(video);
+     if(codes.length){mostrar('✅ QR lido: '+codes[0].rawValue+' — agora confira os produtos e validades no cadastro abaixo.');
+      stream.getTracks().forEach(function(t){t.stop()});stream=null;video.style.display='none';return}}catch(e){}
+    requestAnimationFrame(ler)})();
+  }catch(e){mostrar('Não consegui abrir a câmera. Permita o acesso ou use o cadastro manual.')}};
+})();
+</script>
+<!-- cookie-lgpd -->
     <div id="cookie-lgpd" role="dialog" aria-label="Aviso de cookies" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:640px;margin:0 auto;background:#0B1230;color:#ffffff;border:1px solid #7C3AED;border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.45);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:14px;line-height:1.5">
       <p style="margin:0 0 12px">🍪 <strong>Cookies:</strong> usamos cookies para exibir anúncios (Google AdSense) e melhorar o site, conforme a LGPD. Ao aceitar, você concorda com esse uso. Dúvidas: <a href="mailto:mahelsystems@gmail.com" style="color:#c4b5fd;font-weight:600">mahelsystems@gmail.com</a>.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
