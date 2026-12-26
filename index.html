@@ -177,7 +177,8 @@ header{background:rgba(11,18,48,.88);box-shadow:0 10px 40px rgba(11,18,48,.35)}
 .dica ol{list-style:none;margin-left:0;counter-reset:passo}
 .dica ol li{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px 10px 48px;margin:8px 0;position:relative}
 .dica ol li:before{counter-increment:passo;content:counter(passo);position:absolute;left:10px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--sol);color:#422006;display:grid;place-items:center;font-weight:950}
-.fab-troca{position:fixed;right:16px;bottom:92px;z-index:90;background:linear-gradient(135deg,var(--rosa),var(--roxo));color:#fff;font-weight:950;padding:16px 20px;border-radius:999px;box-shadow:0 18px 42px rgba(124,58,237,.55);animation:pulso 1.7s infinite}
+.fab-troca{position:fixed;right:16px;bottom:92px;z-index:90;background:linear-gradient(135deg,var(--rosa),var(--roxo));color:#fff;font-weight:950;padding:16px 20px;border-radius:999px;box-shadow:0 18px 42px rgba(124,58,237,.55);animation:pulso 1.7s infinite;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.fab-troca.arrastando{cursor:grabbing;animation:none;transform:scale(1.07);box-shadow:0 26px 56px rgba(124,58,237,.75),0 0 0 3px rgba(255,255,255,.65)}
 .card{border-radius:26px;transition:.2s}.card:hover{transform:translateY(-5px)}
 @media(max-width:860px){.qr-grid,.mahel-grid,.dicas-grid{grid-template-columns:1fr}.hero-acoes{grid-template-columns:1fr 1fr}.fab-troca{bottom:104px;padding:14px 16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -397,7 +398,7 @@ header{background:rgba(11,18,48,.88);box-shadow:0 10px 40px rgba(11,18,48,.35)}
       <div class="ico" style="font-size:44px">📱</div>
       <h3>Olha a Data para Android</h3>
       <p>Versão 1.0.3 · arquivo APK</p>
-      <a class="btn-download" href="downloads/olha-a-data-v1.0.5.apk" download>⬇️ Baixar o app</a>
+      <a class="btn-download" href="downloads/olha-a-data-v1.0.6.apk" download>⬇️ Baixar o app</a>
       <p style="margin-top:16px"><a href="app/" style="font-weight:900;color:#6D28D9">🌐 Usar pelo navegador</a></p>
       <p style="margin-top:10px;font-size:13px;color:var(--muted)">iPhone: toque em “Usar pelo navegador” e depois em “Adicionar à tela inicial”.</p>
     </div>
@@ -465,7 +466,7 @@ header{background:rgba(11,18,48,.88);box-shadow:0 10px 40px rgba(11,18,48,.35)}
     </div>
   </div>
 </footer>
-<a class="fab-troca" href="#troca" aria-label="Ir para Troca com vizinhos">⇄ Troca</a><div class="toast" id="toast"></div>
+<a class="fab-troca" id="fab-troca" href="#troca" aria-label="Ir para Troca com vizinhos. Arraste para mover o botão para qualquer lugar da tela" title="Toque para ir à Troca · arraste para mover">⇄ Troca</a><div class="toast" id="toast"></div>
 
 <script>
 "use strict";
@@ -672,6 +673,90 @@ render();mostrarDica();
         }
         document.getElementById("cookie-aceitar").addEventListener("click", function () { decidir("aceito"); });
         document.getElementById("cookie-recusar").addEventListener("click", function () { decidir("recusado"); });
+      })();
+    </script>
+    <script>
+      /* Botão flutuante ⇄ Troca arrastável para qualquer lugar da tela.
+         Toque rápido continua indo para #troca; arrastar move e salva a
+         posição neste aparelho (localStorage), restaurada ao abrir de novo. */
+      (function () {
+        var CHAVE = "olha-fab-troca-pos";
+        var btn = document.getElementById("fab-troca");
+        if (!btn) return;
+        function limitar(x, y) {
+          var r = btn.getBoundingClientRect();
+          return {
+            x: Math.max(6, Math.min(x, window.innerWidth - r.width - 6)),
+            y: Math.max(6, Math.min(y, window.innerHeight - r.height - 6))
+          };
+        }
+        function aplicar(x, y) {
+          var p = limitar(x, y);
+          btn.style.left = p.x + "px";
+          btn.style.top = p.y + "px";
+          btn.style.right = "auto";
+          btn.style.bottom = "auto";
+          return p;
+        }
+        function salvar() {
+          var r = btn.getBoundingClientRect();
+          try {
+            localStorage.setItem(CHAVE, JSON.stringify({
+              fx: window.innerWidth > r.width ? r.left / (window.innerWidth - r.width) : 0,
+              fy: window.innerHeight > r.height ? r.top / (window.innerHeight - r.height) : 0
+            }));
+          } catch (e) {}
+        }
+        try {
+          var salvo = JSON.parse(localStorage.getItem(CHAVE) || "null");
+          if (salvo && isFinite(salvo.fx) && isFinite(salvo.fy)) {
+            var r0 = btn.getBoundingClientRect();
+            aplicar(salvo.fx * (window.innerWidth - r0.width),
+                    salvo.fy * (window.innerHeight - r0.height));
+          }
+        } catch (e) {}
+        var arrasto = null, suprimirClique = false;
+        btn.addEventListener("pointerdown", function (e) {
+          var r = btn.getBoundingClientRect();
+          arrasto = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top,
+                      x0: e.clientX, y0: e.clientY, ativo: false };
+          try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        btn.addEventListener("pointermove", function (e) {
+          if (!arrasto || e.pointerId !== arrasto.id) return;
+          if (!arrasto.ativo &&
+              Math.hypot(e.clientX - arrasto.x0, e.clientY - arrasto.y0) > 8) {
+            arrasto.ativo = true;
+            btn.classList.add("arrastando");
+            try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+          if (arrasto.ativo) {
+            e.preventDefault();
+            aplicar(e.clientX - arrasto.dx, e.clientY - arrasto.dy);
+          }
+        }, { passive: false });
+        function fim(e) {
+          if (!arrasto || e.pointerId !== arrasto.id) return;
+          if (arrasto.ativo) {
+            salvar();
+            suprimirClique = true;
+            setTimeout(function () { suprimirClique = false; }, 350);
+          }
+          btn.classList.remove("arrastando");
+          arrasto = null;
+        }
+        btn.addEventListener("pointerup", fim);
+        btn.addEventListener("pointercancel", fim);
+        btn.addEventListener("click", function (e) {
+          if (suprimirClique) { e.preventDefault(); e.stopPropagation(); }
+        }, true);
+        btn.addEventListener("dragstart", function (e) { e.preventDefault(); });
+        window.addEventListener("resize", function () {
+          if (btn.style.left) {
+            var r = btn.getBoundingClientRect();
+            aplicar(r.left, r.top);
+          }
+        });
       })();
     </script>
   </body>
