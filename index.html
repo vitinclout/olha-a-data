@@ -194,6 +194,218 @@ header{background:rgba(11,18,48,.88);box-shadow:0 10px 40px rgba(11,18,48,.35)}
    Fixed (não sticky) para o transform funcionar em todo celular, inclusive iPhone. */
 header{position:fixed;top:0;left:0;right:0;z-index:999;transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform}
 header.topo-escondido{transform:translateY(-115%)!important;pointer-events:none}
+/* ===== Prévia: animação de rolagem da notinha (scroll-driven) ===== */
+.scroll-story{position:relative;height:360vh;background:radial-gradient(900px 520px at 88% 8%,rgba(168,85,247,.55),transparent 62%),radial-gradient(700px 460px at 8% 90%,rgba(34,211,238,.28),transparent 60%),linear-gradient(155deg,#070D2B,var(--azul) 48%,#2E1065);color:#fff;overflow:clip}
+.scroll-sticky{position:sticky;top:0;height:100svh;min-height:620px;display:grid;grid-template-columns:minmax(320px,.82fr) 1.18fr;align-items:center;gap:10px;max-width:1220px;margin:0 auto;padding:28px 22px;overflow:hidden}
+.story-copy{position:relative;z-index:5;max-width:520px;will-change:transform,opacity}
+.story-logo{width:118px;height:auto;filter:drop-shadow(0 16px 30px rgba(0,0,0,.4));margin-bottom:8px}
+.story-eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.09);font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#EDE9FE}
+.story-copy h1{font-size:clamp(48px,7vw,88px);line-height:.92;font-weight:950;letter-spacing:-.04em;margin:16px 0 12px}
+.story-copy h1 span{color:var(--sol)}
+.story-copy .story-sub{font-size:clamp(19px,2.4vw,28px);line-height:1.22;font-weight:850;color:#EDE9FE;max-width:470px}
+.story-copy .story-note{margin-top:14px;color:#C4B5FD;font-size:14px;max-width:440px}
+.story-login{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.story-login a{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;font-weight:950;transition:transform .2s,box-shadow .2s}
+.story-login a:hover{transform:translateY(-2px)}
+.story-google{background:#fff;color:#1E1B33;box-shadow:0 18px 38px rgba(0,0,0,.32)}
+.story-google b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:conic-gradient(#4285F4 0 25%,#EA4335 0 50%,#FBBC05 0 75%,#34A853 0);color:#fff;font-size:13px}
+.story-email{border:1.5px solid rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.08)}
+.story-stage{position:relative;z-index:3;height:min(760px,92svh);min-height:560px;transform-origin:78% 82%;will-change:transform,opacity}
+.story-orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.75}
+.story-orb.a{width:420px;height:420px;right:4%;top:8%;background:radial-gradient(circle,rgba(168,85,247,.5),transparent 68%)}
+.story-orb.b{width:300px;height:300px;left:2%;bottom:4%;background:radial-gradient(circle,rgba(34,211,238,.34),transparent 68%)}
+.story-beam{position:absolute;z-index:2;left:31%;top:50%;width:34%;height:150px;transform:translateY(-50%) rotate(-4deg);opacity:0;background:linear-gradient(90deg,transparent,rgba(34,211,238,.34),rgba(168,85,247,.5),transparent);clip-path:polygon(0 42%,100% 8%,100% 92%,0 58%);filter:blur(1px);will-change:opacity}
+.receipt-wrap,.phone-wrap{position:absolute;will-change:transform,opacity}
+.receipt-wrap{left:3%;top:50%;width:248px;transform:translateY(-50%) rotate(-4deg);z-index:3}
+.phone-wrap{right:3%;top:50%;width:252px;transform:translateY(-50%) rotate(4deg);z-index:4}
+.receipt{position:relative;background:linear-gradient(#fff,#FFFDF4);color:#24202E;border-radius:8px 8px 3px 3px;padding:20px 18px 24px;box-shadow:0 34px 70px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.5);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.receipt:before,.receipt:after{content:"";position:absolute;left:0;right:0;height:10px;background:linear-gradient(-45deg,transparent 7px,#fff 0) 0 0/14px 14px repeat-x,linear-gradient(45deg,transparent 7px,#fff 0) 7px 0/14px 14px repeat-x}
+.receipt:before{top:-9px;transform:rotate(180deg)}
+.receipt:after{bottom:-9px}
+.receipt h3{text-align:center;font-size:15px;letter-spacing:.08em}
+.receipt .receipt-sub{text-align:center;font-size:10px;color:#6B7280;margin:3px 0 14px}
+.receipt-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:6px 0;border-bottom:1px dashed #DDD6FE}
+.receipt-row b{white-space:nowrap}
+.receipt-total{display:flex;justify-content:space-between;font-size:14px;font-weight:900;margin:12px 0}
+.receipt-qr{position:relative;width:128px;height:128px;margin:8px auto 6px;padding:8px;background:#fff;border:2px solid #EDE9FE;border-radius:12px}
+.receipt-qr svg{width:100%;height:100%;display:block}
+.receipt-qr:after{content:"";position:absolute;inset:-7px;border:3px solid rgba(34,211,238,.0);border-radius:16px;box-shadow:0 0 0 rgba(168,85,247,0);transition:.25s}
+.scroll-story.is-scanning .receipt-qr:after{border-color:rgba(34,211,238,.9);box-shadow:0 0 34px rgba(168,85,247,.85)}
+.receipt-caption{text-align:center;font-size:10px;color:#6B7280}
+.hand{position:absolute;z-index:5;pointer-events:none;filter:drop-shadow(0 14px 20px rgba(0,0,0,.35))}
+.hand-left{left:-58px;bottom:-42px;width:150px;transform:rotate(12deg)}
+.hand-right{right:-58px;bottom:-48px;width:150px;transform:scaleX(-1) rotate(10deg)}
+.phone{position:relative;height:512px;border-radius:42px;padding:11px;background:linear-gradient(145deg,#3B0764,#111827 45%,#312E81);box-shadow:0 42px 86px rgba(0,0,0,.58),inset 0 0 0 2px rgba(255,255,255,.22)}
+.phone:before{content:"";position:absolute;right:-3px;top:118px;width:4px;height:76px;border-radius:4px;background:#4C1D95}
+.phone-screen{position:relative;height:100%;overflow:hidden;border-radius:33px;background:linear-gradient(170deg,#2E1065,#17113D 58%,#0B1230);color:#fff;padding:18px 16px}
+.phone-notch{position:absolute;z-index:8;top:10px;left:50%;transform:translateX(-50%);width:82px;height:22px;border-radius:99px;background:#050816}
+.phone-app-head{display:flex;align-items:center;gap:9px;margin-top:18px}
+.phone-app-head img{width:42px;height:auto}
+.phone-app-head b{font-size:16px;line-height:1.05}
+.phone-app-head small{display:block;color:#C4B5FD;font-size:10px;letter-spacing:.08em}
+.phone-camera{position:absolute;inset:104px 16px 24px;border-radius:24px;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.2),transparent 42%),linear-gradient(160deg,rgba(34,211,238,.2),rgba(124,58,237,.28));border:1px solid rgba(255,255,255,.24);display:grid;place-items:center;overflow:hidden;will-change:opacity,transform}
+.scan-frame{position:relative;width:148px;height:148px;border:3px solid rgba(255,255,255,.35);border-radius:22px;display:grid;place-items:center;background:rgba(255,255,255,.92)}
+.scan-frame svg{width:112px;height:112px}
+.scan-frame:before,.scan-frame:after{content:"";position:absolute;width:34px;height:34px;border-color:#22C55E;border-style:solid}
+.scan-frame:before{left:-5px;top:-5px;border-width:5px 0 0 5px;border-radius:18px 0 0 0}
+.scan-frame:after{right:-5px;bottom:-5px;border-width:0 5px 5px 0;border-radius:0 0 18px 0}
+.scan-line{position:absolute;left:10px;right:10px;top:14px;height:4px;border-radius:99px;background:#22C55E;box-shadow:0 0 18px #22C55E;opacity:0}
+.scroll-story.is-scanning .scan-line{opacity:1;animation:scanMove 1.15s ease-in-out infinite alternate}
+@keyframes scanMove{from{top:14px}to{top:126px}}
+.phone-status{position:absolute;left:16px;right:16px;bottom:18px;text-align:center;padding:11px;border-radius:999px;background:rgba(5,8,22,.68);font-size:13px;font-weight:900}
+.phone-list{position:absolute;inset:104px 16px 24px;opacity:0;transform:translateY(18px);will-change:opacity,transform}
+.phone-success{display:flex;gap:10px;align-items:center;padding:13px;border-radius:18px;background:linear-gradient(135deg,#16A34A,#22C55E);font-weight:950;box-shadow:0 16px 34px rgba(22,163,74,.35)}
+.phone-success i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#15803D;font-style:normal}
+.phone-item{display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px;border-radius:17px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.14);opacity:0;transform:translateX(26px);will-change:opacity,transform}
+.phone-item span{font-size:22px}
+.phone-item b{font-size:13px;line-height:1.15}
+.phone-item small{display:block;color:#C4B5FD;font-size:11px;margin-top:2px}
+.phone-item strong{margin-left:auto;font-size:13px;color:var(--sol)}
+.phone-total{display:flex;justify-content:space-between;margin-top:14px;padding:13px 4px 0;border-top:1px dashed rgba(255,255,255,.3);font-weight:950}
+.fly-chip{position:absolute;z-index:7;left:28%;top:48%;display:flex;align-items:center;gap:7px;padding:9px 12px;border-radius:999px;background:#fff;color:#1E1B33;font-size:13px;font-weight:950;box-shadow:0 18px 38px rgba(0,0,0,.38);opacity:0;will-change:transform,opacity;white-space:nowrap}
+.fly-chip b{color:var(--roxo)}
+.story-caption{position:absolute;z-index:6;left:50%;bottom:24px;transform:translateX(-50%);padding:11px 18px;border-radius:999px;background:rgba(5,8,22,.66);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);font-weight:950;white-space:nowrap}
+.story-mini{position:fixed;z-index:80;right:16px;bottom:178px;width:154px;height:112px;pointer-events:none;opacity:0;transform:translateY(18px) scale(.92);transition:opacity .35s,transform .35s;filter:drop-shadow(0 18px 30px rgba(11,18,48,.38))}
+.story-mini.is-visible{opacity:1;transform:none}
+.mini-receipt{position:absolute;left:0;bottom:0;width:62px;height:92px;padding:8px;background:#fff;border-radius:7px;transform:rotate(-7deg);font:700 7px ui-monospace,monospace;color:#374151}
+.mini-receipt i{display:block;height:5px;margin:5px 0;background:#DDD6FE;border-radius:9px}
+.mini-receipt svg{width:34px;height:34px;margin:5px auto 0;display:block}
+.mini-phone{position:absolute;right:0;bottom:0;width:76px;height:112px;padding:6px;border-radius:18px;background:#17113D;transform:rotate(5deg)}
+.mini-phone div{height:100%;border-radius:13px;background:linear-gradient(160deg,#4C1D95,#0B1230);color:#fff;padding:8px;font-size:8px;font-weight:900}
+.mini-phone i{display:block;height:12px;margin-top:6px;border-radius:6px;background:rgba(255,255,255,.16)}
+.mini-phone b{color:#4ADE80}
+@media(max-width:900px){
+ .scroll-story{height:340vh}
+ .scroll-sticky{grid-template-columns:1fr;align-content:start;gap:0;padding:12px 16px 48px;min-height:100svh}
+ .story-copy,.story-stage{min-width:0}
+ .story-copy{max-width:100%;text-align:left}
+ .story-logo{width:62px;margin-bottom:0;vertical-align:middle}
+ .story-eyebrow{font-size:10px;padding:6px 9px;vertical-align:middle}
+ .story-copy h1{font-size:44px;margin:7px 0 6px}
+ .story-copy .story-sub{font-size:18px;max-width:340px}
+ .story-copy .story-note{display:none}
+ .story-login{margin-top:12px;gap:8px;flex-wrap:nowrap}
+ .story-login a{padding:10px 11px;font-size:12.5px;white-space:nowrap}
+ .story-stage{height:49svh;min-height:400px;margin-top:0}
+ .receipt-wrap{left:0;width:164px}
+ .phone-wrap{right:0;width:172px}
+ .receipt{padding:15px 13px 19px}
+ .receipt-row{font-size:10px;padding:4px 0}
+ .receipt-qr{width:86px;height:86px}
+ .phone{height:356px;border-radius:34px;padding:8px}
+ .phone-screen{border-radius:27px;padding:14px 12px}
+ .phone-app-head{margin-top:14px}.phone-app-head img{width:34px}.phone-app-head b{font-size:13px}
+ .phone-camera,.phone-list{inset:82px 12px 16px}
+ .scan-frame{width:112px;height:112px}.scan-frame svg{width:84px;height:84px}
+ .phone-status{left:12px;right:12px;bottom:12px;font-size:11px;padding:9px}
+ .phone-success{padding:10px;font-size:12px}
+ .phone-item{padding:9px;margin-top:7px}.phone-item span{font-size:18px}.phone-item b{font-size:11px}.phone-item strong{font-size:11px}
+ .hand-left{left:-38px;bottom:-24px;width:104px}.hand-right{right:-38px;bottom:-26px;width:104px}
+ .fly-chip{left:34%;font-size:11px;padding:7px 9px}
+ .story-caption{bottom:14px;font-size:13px;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+ .story-mini{right:10px;bottom:168px;width:126px;height:94px}
+}
+@media(max-width:380px){.story-copy h1{font-size:46px}.receipt-wrap{width:158px}.phone-wrap{width:166px}.phone{height:350px}}
+@media(prefers-reduced-motion:reduce){
+ .scroll-story{height:auto}.scroll-sticky{position:relative;height:auto;min-height:0}
+ .story-stage{transform:none!important}.receipt-wrap,.phone-wrap{opacity:1!important}
+ .phone-camera{display:none}.phone-list{opacity:1!important;transform:none!important}.phone-item{opacity:1!important;transform:none!important}
+ .fly-chip,.story-mini{display:none!important}
+}
+
+/* ===== Mãos e notinha fotográficas realistas (alta resolução) ===== */
+.receipt-wrap{left:-2%;width:min(390px,48%);aspect-ratio:903/1856}
+.phone-wrap{right:-1%;width:min(410px,52%);aspect-ratio:997/1736}
+.photo-hand{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 34px 44px rgba(0,0,0,.5))}
+.photo-fg{z-index:6}
+.fg-receipt{clip-path:inset(62% 52% 0 0)}
+.fg-phone{clip-path:inset(58% 0 0 0)}
+.receipt{position:absolute;z-index:3;left:52.5%;top:3%;width:44%;background:transparent;box-shadow:none;border-radius:0;padding:18px 12px 8px;transform:perspective(700px) rotateY(-5deg) rotate(.6deg);mix-blend-mode:multiply;opacity:.92}
+.receipt:before,.receipt:after{display:none}
+.receipt h3{font-size:13px}.receipt-row{font-size:10.5px;padding:5px 0}
+.receipt-total{font-size:12px;margin:9px 0}.receipt-qr{width:96px;height:96px;padding:5px;border-width:1px}
+.phone{position:absolute;z-index:3;left:12.5%;top:2%;width:51%;height:64%;padding:0;background:transparent;box-shadow:none;border-radius:30px}
+.phone:before{display:none}
+.phone-screen{border-radius:28px;padding:14px 12px;background:linear-gradient(170deg,rgba(46,16,101,.96),rgba(23,17,61,.96) 58%,rgba(11,18,48,.97))}
+.phone-notch{display:none}
+.phone-app-head{margin-top:4px}.phone-app-head img{width:34px}.phone-app-head b{font-size:13px}
+.phone-camera,.phone-list{inset:76px 10px 14px}
+.scan-frame{width:112px;height:112px}.scan-frame svg{width:84px;height:84px}
+.phone-status{font-size:11px;padding:9px}
+.phone-item{padding:9px}.phone-item b{font-size:11px}.phone-item strong{font-size:11px}
+@media(max-width:900px){
+ .receipt-wrap{left:-7%;width:58%}
+ .phone-wrap{right:-8%;width:62%}
+ .receipt{padding:10px 7px 4px}.receipt h3{font-size:9px}.receipt .receipt-sub{font-size:7px;margin-bottom:7px}
+ .receipt-row{font-size:7.5px;padding:3px 0}.receipt-total{font-size:9px;margin:6px 0}
+ .receipt-qr{width:58px;height:58px;padding:3px}.receipt-caption{font-size:7px}
+ .phone-screen{border-radius:20px;padding:10px 8px}.phone-app-head img{width:24px}.phone-app-head b{font-size:10px}.phone-app-head small{font-size:7px}
+ .phone-camera,.phone-list{inset:54px 7px 10px}.scan-frame{width:76px;height:76px;border-radius:15px}.scan-frame svg{width:56px;height:56px}
+ .phone-status{left:7px;right:7px;bottom:8px;font-size:8.5px;padding:7px}
+ .phone-success{padding:8px;font-size:9.5px}.phone-success i{width:22px;height:22px}
+ .phone-item{padding:7px;margin-top:6px;gap:6px}.phone-item span{font-size:14px}.phone-item b{font-size:8.5px}.phone-item small{font-size:8px}.phone-item strong{font-size:8.5px}
+ .phone-total{font-size:10px;margin-top:8px;padding-top:8px}
+}
+
+/* Braços longos fazem parte da própria foto (antebraço contínuo até sair da tela). */
+
+/* Realismo: vidro do celular, sombra de contato e papel térmico */
+.phone-screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.05) 28%,transparent 46%),radial-gradient(120% 70% at 50% 0%,rgba(255,255,255,.14),transparent 55%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 -28px 42px rgba(0,0,0,.38)}
+.receipt{text-shadow:0 0 .4px rgba(36,32,46,.35)}
+.receipt-qr{background:transparent;border-color:transparent}
+.photo-hand{filter:drop-shadow(0 30px 38px rgba(0,0,0,.55)) saturate(1.03) contrast(1.02)}
+
+/* ===== v11 profissional: braços contínuos + celular NA FRENTE da notinha ===== */
+.scroll-sticky{overflow:hidden}
+.story-stage{overflow:visible}
+.receipt-wrap{left:-6%;top:auto;bottom:-16%;width:min(430px,62%);aspect-ratio:849/1460;z-index:3}
+.phone-wrap{right:-7%;top:auto;bottom:-16%;width:min(470px,66%);aspect-ratio:936/1441;z-index:6;filter:drop-shadow(-26px 30px 34px rgba(0,0,0,.45))}
+.receipt{left:59.5%;top:2.5%;width:37.5%;padding:14px 9px 4px;transform:rotate(.4deg)}
+.receipt h3{font-size:12px}.receipt-row{font-size:9.5px;padding:4px 0}.receipt-total{font-size:11px}
+.receipt-qr{width:82px;height:82px}
+.fg-receipt{clip-path:inset(49% 16% 16% 50%)}
+.phone{left:6.9%;top:.7%;width:33.4%;height:50.6%;border-radius:26px}
+.phone-screen{border-radius:24px;padding:12px 9px}
+.fg-phone{clip-path:inset(34% 52% 34% 6%)}
+.phone-camera,.phone-list{inset:64px 8px 12px}
+.scan-frame{width:96px;height:96px}.scan-frame svg{width:72px;height:72px}
+.story-beam{z-index:5;left:24%;top:44%;width:40%}
+.fly-chip{z-index:9;left:30%;top:42%}
+@media(max-width:900px){
+ .scroll-sticky{grid-template-rows:auto 1fr;padding-bottom:54px}
+ .story-stage{height:auto;min-height:0;align-self:stretch}
+ .receipt-wrap{left:-10%;bottom:-13%;width:72%}
+ .phone-wrap{right:-12%;bottom:-13%;width:76%}
+ .receipt{padding:9px 6px 2px}.receipt h3{font-size:8.5px}.receipt .receipt-sub{font-size:6.5px;margin-bottom:5px}
+ .receipt-row{font-size:7px;padding:2.5px 0}.receipt-total{font-size:8.5px;margin:5px 0}
+ .receipt-qr{width:52px;height:52px;padding:2px}.receipt-caption{font-size:6.5px}
+ .phone{border-radius:18px}.phone-screen{border-radius:16px;padding:8px 6px}
+ .phone-app-head img{width:20px}.phone-app-head b{font-size:9px}.phone-app-head small{font-size:6px}
+ .phone-camera,.phone-list{inset:44px 5px 8px}
+ .scan-frame{width:64px;height:64px;border-radius:13px}.scan-frame svg{width:48px;height:48px}
+ .phone-status{font-size:7.5px;padding:6px;left:5px;right:5px;bottom:6px}
+ .phone-success{padding:7px;font-size:8.5px}.phone-item{padding:6px;margin-top:5px}.phone-item b{font-size:8px}.phone-item small{font-size:7px}.phone-item strong{font-size:8px}.phone-item span{font-size:12px}
+ .fly-chip{left:26%;top:40%}
+}
+
+/* v12: cena maior, polegar recortado por polígono, tela alinhada */
+.fg-receipt{clip-path:polygon(52% 52%,72% 50%,76% 58%,64% 66%,54% 63%)}
+.fg-phone{clip-path:polygon(10% 38%,30% 36%,42% 46%,34% 54%,14% 50%)}
+.receipt{left:58.5%;width:39%}
+.phone{left:7.1%;width:32.7%;top:1.1%;height:49.8%}
+.phone-app-head{flex-wrap:nowrap;white-space:nowrap}
+@media(max-width:900px){
+ .receipt-wrap{left:-14%;bottom:-20%;width:88%}
+ .phone-wrap{right:-16%;bottom:-20%;width:92%}
+ .receipt-qr{width:46px;height:46px}
+ .phone-app-head img{width:16px}.phone-app-head b{font-size:8.5px}
+ .scan-frame{width:58px;height:58px}.scan-frame svg{width:44px;height:44px}
+}
+@media(min-width:901px){
+ .receipt-wrap{left:-4%;bottom:-24%;width:min(500px,72%)}
+ .phone-wrap{right:-5%;bottom:-24%;width:min(540px,76%)}
+}
+
 </style>
 </head>
 <body>
@@ -211,6 +423,77 @@ header.topo-escondido{transform:translateY(-115%)!important;pointer-events:none}
     </nav>
   </div>
 </header>
+<!-- Prévia da animação scroll-driven. Itens e nota são exemplos visuais. -->
+<section class="scroll-story" id="animacao-notinha" aria-label="Animação: a nota do mercado é lida pelo celular e os produtos entram no Olha a Data">
+  <div class="scroll-sticky">
+    <div class="story-copy" id="story-copy">
+      <img class="story-logo" src="logo-app.png" alt="Logo oficial do Olha a Data">
+      <div class="story-eyebrow">✦ Sua compra organizada</div>
+      <h1>Olha a <span>Data</span></h1>
+      <p class="story-sub">Sua nota, seus produtos, sempre sob controle!</p>
+      <div class="story-login" aria-label="Entrar no Olha a Data">
+        <a class="story-google" href="app/"><b aria-hidden="true">G</b> Continuar com Google</a>
+        <a class="story-email" href="app/">✉ Entrar com e-mail</a>
+      </div>
+    </div>
+
+    <div class="story-stage" id="story-stage" aria-hidden="true">
+      <div class="story-orb a"></div><div class="story-orb b"></div>
+      <div class="story-beam" id="story-beam"></div>
+
+      <div class="receipt-wrap" id="receipt-wrap">
+        <div class="receipt">
+          <h3>MERCADO EXEMPLO</h3>
+          <p class="receipt-sub">NFC-e · compra de exemplo</p>
+          <div class="receipt-row"><span>LEITE INTEGRAL</span><b>R$ 5,49</b></div>
+          <div class="receipt-row"><span>BANANA PRATA</span><b>R$ 6,90</b></div>
+          <div class="receipt-row"><span>QUEIJO MUÇARELA</span><b>R$ 12,80</b></div>
+          <div class="receipt-row"><span>ARROZ 5 KG</span><b>R$ 24,90</b></div>
+          <div class="receipt-total"><span>TOTAL</span><span>R$ 50,09</span></div>
+          <div class="receipt-qr"><svg viewBox="0 0 25 25" role="img" aria-label="QR Code de exemplo"><rect width="25" height="25" fill="#fff"/><g fill="#111827"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="13" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="17" y="0" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="21" y="0" width="1" height="1"/><rect x="22" y="0" width="1" height="1"/><rect x="23" y="0" width="1" height="1"/><rect x="24" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="14" y="1" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="24" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="20" y="2" width="1" height="1"/><rect x="21" y="2" width="1" height="1"/><rect x="22" y="2" width="1" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="17" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="22" y="3" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="21" y="4" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="22" y="6" width="1" height="1"/><rect x="23" y="6" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="17" y="7" width="1" height="1"/><rect x="18" y="7" width="1" height="1"/><rect x="19" y="7" width="1" height="1"/><rect x="23" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="17" y="8" width="1" height="1"/><rect x="18" y="8" width="1" height="1"/><rect x="21" y="8" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="16" y="9" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="20" y="9" width="1" height="1"/><rect x="21" y="9" width="1" height="1"/><rect x="22" y="9" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="15" y="10" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="23" y="10" width="1" height="1"/><rect x="24" y="10" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="16" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="20" y="11" width="1" height="1"/><rect x="22" y="11" width="1" height="1"/><rect x="23" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="17" y="12" width="1" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="20" y="12" width="1" height="1"/><rect x="24" y="12" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="18" y="13" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="22" y="13" width="1" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="5" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="17" y="14" width="1" height="1"/><rect x="20" y="14" width="1" height="1"/><rect x="24" y="14" width="1" height="1"/><rect x="2" y="15" width="1" height="1"/><rect x="3" y="15" width="1" height="1"/><rect x="8" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="21" y="15" width="1" height="1"/><rect x="24" y="15" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="12" y="16" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="19" y="16" width="1" height="1"/><rect x="20" y="16" width="1" height="1"/><rect x="23" y="16" width="1" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="3" y="17" width="1" height="1"/><rect x="5" y="17" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/><rect x="11" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="14" y="17" width="1" height="1"/><rect x="18" y="17" width="1" height="1"/><rect x="19" y="17" width="1" height="1"/><rect x="22" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="24" y="17" width="1" height="1"/><rect x="0" y="18" width="1" height="1"/><rect x="1" y="18" width="1" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="5" y="18" width="1" height="1"/><rect x="6" y="18" width="1" height="1"/><rect x="13" y="18" width="1" height="1"/><rect x="14" y="18" width="1" height="1"/><rect x="16" y="18" width="1" height="1"/><rect x="17" y="18" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="22" y="18" width="1" height="1"/><rect x="0" y="19" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="7" y="19" width="1" height="1"/><rect x="8" y="19" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="11" y="19" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="19" y="19" width="1" height="1"/><rect x="22" y="19" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/><rect x="0" y="20" width="1" height="1"/><rect x="2" y="20" width="1" height="1"/><rect x="3" y="20" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="6" y="20" width="1" height="1"/><rect x="7" y="20" width="1" height="1"/><rect x="8" y="20" width="1" height="1"/><rect x="10" y="20" width="1" height="1"/><rect x="11" y="20" width="1" height="1"/><rect x="12" y="20" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="17" y="20" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="23" y="20" width="1" height="1"/><rect x="24" y="20" width="1" height="1"/><rect x="0" y="21" width="1" height="1"/><rect x="2" y="21" width="1" height="1"/><rect x="3" y="21" width="1" height="1"/><rect x="4" y="21" width="1" height="1"/><rect x="6" y="21" width="1" height="1"/><rect x="7" y="21" width="1" height="1"/><rect x="9" y="21" width="1" height="1"/><rect x="13" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="24" y="21" width="1" height="1"/><rect x="0" y="22" width="1" height="1"/><rect x="2" y="22" width="1" height="1"/><rect x="3" y="22" width="1" height="1"/><rect x="4" y="22" width="1" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="8" y="22" width="1" height="1"/><rect x="9" y="22" width="1" height="1"/><rect x="10" y="22" width="1" height="1"/><rect x="12" y="22" width="1" height="1"/><rect x="13" y="22" width="1" height="1"/><rect x="15" y="22" width="1" height="1"/><rect x="16" y="22" width="1" height="1"/><rect x="19" y="22" width="1" height="1"/><rect x="20" y="22" width="1" height="1"/><rect x="22" y="22" width="1" height="1"/><rect x="0" y="23" width="1" height="1"/><rect x="6" y="23" width="1" height="1"/><rect x="7" y="23" width="1" height="1"/><rect x="8" y="23" width="1" height="1"/><rect x="10" y="23" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="13" y="23" width="1" height="1"/><rect x="14" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="18" y="23" width="1" height="1"/><rect x="19" y="23" width="1" height="1"/><rect x="22" y="23" width="1" height="1"/><rect x="0" y="24" width="1" height="1"/><rect x="1" y="24" width="1" height="1"/><rect x="2" y="24" width="1" height="1"/><rect x="3" y="24" width="1" height="1"/><rect x="4" y="24" width="1" height="1"/><rect x="5" y="24" width="1" height="1"/><rect x="6" y="24" width="1" height="1"/><rect x="10" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="16" y="24" width="1" height="1"/><rect x="17" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/><rect x="19" y="24" width="1" height="1"/><rect x="21" y="24" width="1" height="1"/><rect x="22" y="24" width="1" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="24" y="24" width="1" height="1"/></g></svg></div>
+          <p class="receipt-caption">Consulte pela chave de acesso</p>
+        </div>
+        <img class="photo-hand photo-receipt" src="animacao-assets/mao-notinha-braco-continuo.webp?v=11" alt="" width="849" height="1460" decoding="async"><img class="photo-hand photo-receipt photo-fg fg-receipt" src="animacao-assets/mao-notinha-braco-continuo.webp?v=11" alt="" aria-hidden="true">
+      </div>
+
+      <div class="phone-wrap" id="phone-wrap">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="phone-app-head">
+              <img src="logo-app.png" alt="">
+              <div><b>Olha a Data</b><small>VOCÊ NA FRENTE</small></div>
+            </div>
+            <div class="phone-camera" id="phone-camera">
+              <div class="scan-frame"><svg viewBox="0 0 25 25" role="img" aria-label="QR Code de exemplo"><rect width="25" height="25" fill="#fff"/><g fill="#111827"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="13" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="17" y="0" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="21" y="0" width="1" height="1"/><rect x="22" y="0" width="1" height="1"/><rect x="23" y="0" width="1" height="1"/><rect x="24" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="14" y="1" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="24" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="20" y="2" width="1" height="1"/><rect x="21" y="2" width="1" height="1"/><rect x="22" y="2" width="1" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="17" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="22" y="3" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="21" y="4" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="22" y="6" width="1" height="1"/><rect x="23" y="6" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="17" y="7" width="1" height="1"/><rect x="18" y="7" width="1" height="1"/><rect x="19" y="7" width="1" height="1"/><rect x="23" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="17" y="8" width="1" height="1"/><rect x="18" y="8" width="1" height="1"/><rect x="21" y="8" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="16" y="9" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="20" y="9" width="1" height="1"/><rect x="21" y="9" width="1" height="1"/><rect x="22" y="9" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="15" y="10" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="23" y="10" width="1" height="1"/><rect x="24" y="10" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="16" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="20" y="11" width="1" height="1"/><rect x="22" y="11" width="1" height="1"/><rect x="23" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="17" y="12" width="1" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="20" y="12" width="1" height="1"/><rect x="24" y="12" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="18" y="13" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="22" y="13" width="1" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="5" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="17" y="14" width="1" height="1"/><rect x="20" y="14" width="1" height="1"/><rect x="24" y="14" width="1" height="1"/><rect x="2" y="15" width="1" height="1"/><rect x="3" y="15" width="1" height="1"/><rect x="8" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="21" y="15" width="1" height="1"/><rect x="24" y="15" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="12" y="16" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="19" y="16" width="1" height="1"/><rect x="20" y="16" width="1" height="1"/><rect x="23" y="16" width="1" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="3" y="17" width="1" height="1"/><rect x="5" y="17" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/><rect x="11" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="14" y="17" width="1" height="1"/><rect x="18" y="17" width="1" height="1"/><rect x="19" y="17" width="1" height="1"/><rect x="22" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="24" y="17" width="1" height="1"/><rect x="0" y="18" width="1" height="1"/><rect x="1" y="18" width="1" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="5" y="18" width="1" height="1"/><rect x="6" y="18" width="1" height="1"/><rect x="13" y="18" width="1" height="1"/><rect x="14" y="18" width="1" height="1"/><rect x="16" y="18" width="1" height="1"/><rect x="17" y="18" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="22" y="18" width="1" height="1"/><rect x="0" y="19" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="7" y="19" width="1" height="1"/><rect x="8" y="19" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="11" y="19" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="19" y="19" width="1" height="1"/><rect x="22" y="19" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/><rect x="0" y="20" width="1" height="1"/><rect x="2" y="20" width="1" height="1"/><rect x="3" y="20" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="6" y="20" width="1" height="1"/><rect x="7" y="20" width="1" height="1"/><rect x="8" y="20" width="1" height="1"/><rect x="10" y="20" width="1" height="1"/><rect x="11" y="20" width="1" height="1"/><rect x="12" y="20" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="17" y="20" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="23" y="20" width="1" height="1"/><rect x="24" y="20" width="1" height="1"/><rect x="0" y="21" width="1" height="1"/><rect x="2" y="21" width="1" height="1"/><rect x="3" y="21" width="1" height="1"/><rect x="4" y="21" width="1" height="1"/><rect x="6" y="21" width="1" height="1"/><rect x="7" y="21" width="1" height="1"/><rect x="9" y="21" width="1" height="1"/><rect x="13" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="24" y="21" width="1" height="1"/><rect x="0" y="22" width="1" height="1"/><rect x="2" y="22" width="1" height="1"/><rect x="3" y="22" width="1" height="1"/><rect x="4" y="22" width="1" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="8" y="22" width="1" height="1"/><rect x="9" y="22" width="1" height="1"/><rect x="10" y="22" width="1" height="1"/><rect x="12" y="22" width="1" height="1"/><rect x="13" y="22" width="1" height="1"/><rect x="15" y="22" width="1" height="1"/><rect x="16" y="22" width="1" height="1"/><rect x="19" y="22" width="1" height="1"/><rect x="20" y="22" width="1" height="1"/><rect x="22" y="22" width="1" height="1"/><rect x="0" y="23" width="1" height="1"/><rect x="6" y="23" width="1" height="1"/><rect x="7" y="23" width="1" height="1"/><rect x="8" y="23" width="1" height="1"/><rect x="10" y="23" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="13" y="23" width="1" height="1"/><rect x="14" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="18" y="23" width="1" height="1"/><rect x="19" y="23" width="1" height="1"/><rect x="22" y="23" width="1" height="1"/><rect x="0" y="24" width="1" height="1"/><rect x="1" y="24" width="1" height="1"/><rect x="2" y="24" width="1" height="1"/><rect x="3" y="24" width="1" height="1"/><rect x="4" y="24" width="1" height="1"/><rect x="5" y="24" width="1" height="1"/><rect x="6" y="24" width="1" height="1"/><rect x="10" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="16" y="24" width="1" height="1"/><rect x="17" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/><rect x="19" y="24" width="1" height="1"/><rect x="21" y="24" width="1" height="1"/><rect x="22" y="24" width="1" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="24" y="24" width="1" height="1"/></g></svg><span class="scan-line"></span></div>
+              <div class="phone-status" id="phone-status">Aponte para o QR Code</div>
+            </div>
+            <div class="phone-list" id="phone-list">
+              <div class="phone-success"><i>✓</i><span>Sua compra foi adicionada!</span></div>
+              <div class="phone-item"><span>🥛</span><div><b>Leite integral</b><small>Confira a validade</small></div><strong>R$ 5,49</strong></div>
+              <div class="phone-item"><span>🍌</span><div><b>Banana prata</b><small>Confira a validade</small></div><strong>R$ 6,90</strong></div>
+              <div class="phone-item"><span>🧀</span><div><b>Queijo muçarela</b><small>Confira a validade</small></div><strong>R$ 12,80</strong></div>
+              <div class="phone-item"><span>🍚</span><div><b>Arroz 5 kg</b><small>Confira a validade</small></div><strong>R$ 24,90</strong></div>
+              <div class="phone-total"><span>Total</span><span>R$ 50,09</span></div>
+            </div>
+          </div>
+        </div>
+        <img class="photo-hand photo-phone" src="animacao-assets/mao-celular-braco-continuo.webp?v=11" alt="" width="936" height="1441" decoding="async"><img class="photo-hand photo-phone photo-fg fg-phone" src="animacao-assets/mao-celular-braco-continuo.webp?v=11" alt="" aria-hidden="true">
+      </div>
+
+      <div class="fly-chip" data-chip="0">🥛 Leite <b>R$ 5,49</b></div>
+      <div class="fly-chip" data-chip="1">🍌 Banana <b>R$ 6,90</b></div>
+      <div class="fly-chip" data-chip="2">🧀 Queijo <b>R$ 12,80</b></div>
+      <div class="fly-chip" data-chip="3">🍚 Arroz <b>R$ 24,90</b></div>
+    </div>
+    <div class="story-caption" id="story-caption">🧾 Sua notinha do mercado</div>
+  </div>
+</section>
+<div class="story-mini" id="story-mini" aria-hidden="true">
+  <div class="mini-receipt">MERCADO<i></i><i></i><i></i><svg viewBox="0 0 25 25" role="img" aria-label="QR Code de exemplo"><rect width="25" height="25" fill="#fff"/><g fill="#111827"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="13" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="17" y="0" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="21" y="0" width="1" height="1"/><rect x="22" y="0" width="1" height="1"/><rect x="23" y="0" width="1" height="1"/><rect x="24" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="14" y="1" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="24" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="20" y="2" width="1" height="1"/><rect x="21" y="2" width="1" height="1"/><rect x="22" y="2" width="1" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="17" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="22" y="3" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="21" y="4" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="22" y="6" width="1" height="1"/><rect x="23" y="6" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="17" y="7" width="1" height="1"/><rect x="18" y="7" width="1" height="1"/><rect x="19" y="7" width="1" height="1"/><rect x="23" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="17" y="8" width="1" height="1"/><rect x="18" y="8" width="1" height="1"/><rect x="21" y="8" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="16" y="9" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="20" y="9" width="1" height="1"/><rect x="21" y="9" width="1" height="1"/><rect x="22" y="9" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="15" y="10" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="23" y="10" width="1" height="1"/><rect x="24" y="10" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="16" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="20" y="11" width="1" height="1"/><rect x="22" y="11" width="1" height="1"/><rect x="23" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="17" y="12" width="1" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="20" y="12" width="1" height="1"/><rect x="24" y="12" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="18" y="13" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="22" y="13" width="1" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="5" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="17" y="14" width="1" height="1"/><rect x="20" y="14" width="1" height="1"/><rect x="24" y="14" width="1" height="1"/><rect x="2" y="15" width="1" height="1"/><rect x="3" y="15" width="1" height="1"/><rect x="8" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="21" y="15" width="1" height="1"/><rect x="24" y="15" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="12" y="16" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="19" y="16" width="1" height="1"/><rect x="20" y="16" width="1" height="1"/><rect x="23" y="16" width="1" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="3" y="17" width="1" height="1"/><rect x="5" y="17" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/><rect x="11" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="14" y="17" width="1" height="1"/><rect x="18" y="17" width="1" height="1"/><rect x="19" y="17" width="1" height="1"/><rect x="22" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="24" y="17" width="1" height="1"/><rect x="0" y="18" width="1" height="1"/><rect x="1" y="18" width="1" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="5" y="18" width="1" height="1"/><rect x="6" y="18" width="1" height="1"/><rect x="13" y="18" width="1" height="1"/><rect x="14" y="18" width="1" height="1"/><rect x="16" y="18" width="1" height="1"/><rect x="17" y="18" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="22" y="18" width="1" height="1"/><rect x="0" y="19" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="7" y="19" width="1" height="1"/><rect x="8" y="19" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="11" y="19" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="19" y="19" width="1" height="1"/><rect x="22" y="19" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/><rect x="0" y="20" width="1" height="1"/><rect x="2" y="20" width="1" height="1"/><rect x="3" y="20" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="6" y="20" width="1" height="1"/><rect x="7" y="20" width="1" height="1"/><rect x="8" y="20" width="1" height="1"/><rect x="10" y="20" width="1" height="1"/><rect x="11" y="20" width="1" height="1"/><rect x="12" y="20" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="17" y="20" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="23" y="20" width="1" height="1"/><rect x="24" y="20" width="1" height="1"/><rect x="0" y="21" width="1" height="1"/><rect x="2" y="21" width="1" height="1"/><rect x="3" y="21" width="1" height="1"/><rect x="4" y="21" width="1" height="1"/><rect x="6" y="21" width="1" height="1"/><rect x="7" y="21" width="1" height="1"/><rect x="9" y="21" width="1" height="1"/><rect x="13" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="24" y="21" width="1" height="1"/><rect x="0" y="22" width="1" height="1"/><rect x="2" y="22" width="1" height="1"/><rect x="3" y="22" width="1" height="1"/><rect x="4" y="22" width="1" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="8" y="22" width="1" height="1"/><rect x="9" y="22" width="1" height="1"/><rect x="10" y="22" width="1" height="1"/><rect x="12" y="22" width="1" height="1"/><rect x="13" y="22" width="1" height="1"/><rect x="15" y="22" width="1" height="1"/><rect x="16" y="22" width="1" height="1"/><rect x="19" y="22" width="1" height="1"/><rect x="20" y="22" width="1" height="1"/><rect x="22" y="22" width="1" height="1"/><rect x="0" y="23" width="1" height="1"/><rect x="6" y="23" width="1" height="1"/><rect x="7" y="23" width="1" height="1"/><rect x="8" y="23" width="1" height="1"/><rect x="10" y="23" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="13" y="23" width="1" height="1"/><rect x="14" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="18" y="23" width="1" height="1"/><rect x="19" y="23" width="1" height="1"/><rect x="22" y="23" width="1" height="1"/><rect x="0" y="24" width="1" height="1"/><rect x="1" y="24" width="1" height="1"/><rect x="2" y="24" width="1" height="1"/><rect x="3" y="24" width="1" height="1"/><rect x="4" y="24" width="1" height="1"/><rect x="5" y="24" width="1" height="1"/><rect x="6" y="24" width="1" height="1"/><rect x="10" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="16" y="24" width="1" height="1"/><rect x="17" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/><rect x="19" y="24" width="1" height="1"/><rect x="21" y="24" width="1" height="1"/><rect x="22" y="24" width="1" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="24" y="24" width="1" height="1"/></g></svg></div>
+  <div class="mini-phone"><div>Olha a Data<br><b>✓ Compra adicionada</b><i></i><i></i><i></i></div></div>
+</div>
+
 
 <div class="hero" id="inicio">
   <div class="wrap hero-grid">
@@ -809,5 +1092,137 @@ render();mostrarDica();
         topo.addEventListener("focusin", mostrar);
       })();
     </script>
-  </body>
+  <script>
+/* Animação scroll-driven da notinha: progresso da seção controla cada etapa. */
+(function () {
+  var section = document.getElementById("animacao-notinha");
+  if (!section) return;
+  var copy = document.getElementById("story-copy");
+  var stage = document.getElementById("story-stage");
+  var receipt = document.getElementById("receipt-wrap");
+  var phone = document.getElementById("phone-wrap");
+  var beam = document.getElementById("story-beam");
+  var camera = document.getElementById("phone-camera");
+  var list = document.getElementById("phone-list");
+  var phoneStatus = document.getElementById("phone-status");
+  var caption = document.getElementById("story-caption");
+  var mini = document.getElementById("story-mini");
+  var chips = Array.prototype.slice.call(section.querySelectorAll(".fly-chip"));
+  var items = Array.prototype.slice.call(section.querySelectorAll(".phone-item"));
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ticking = false;
+  var smoothP = null;
+
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function seg(p, a, b) { return clamp((p - a) / (b - a)); }
+  function ease(v) { return v * v * (3 - 2 * v); }
+  function mix(a, b, v) { return a + (b - a) * ease(v); }
+
+  function render() {
+    ticking = false;
+    var rect = section.getBoundingClientRect();
+    var total = Math.max(1, section.offsetHeight - window.innerHeight);
+    var targetP = reduced ? 1 : clamp(-rect.top / total);
+    if (smoothP === null || reduced) smoothP = targetP;
+    smoothP += (targetP - smoothP) * 0.085;
+    if (Math.abs(targetP - smoothP) < 0.0004) smoothP = targetP;
+    var p = smoothP;
+    var intro = seg(p, 0, .16);
+    var phoneIn = seg(p, .16, .40);
+    var scanning = seg(p, .36, .58);
+    var transfer = seg(p, .56, .82);
+    var shrink = seg(p, .82, 1);
+    var mobile = window.innerWidth <= 900;
+
+    section.classList.toggle("is-scanning", p >= .36 && p < .66);
+
+    /* Coreografia: notinha -> celular entra e fica NA FRENTE dela sobre o QR
+       -> escaneia -> recua para a direita recebendo os produtos. */
+    var W = stage.clientWidth || 360;
+    var front = seg(p, .16, .40);              // celular avança para a frente da notinha
+    var retreat = seg(p, .58, .80);            // celular recua após ler
+    var scanHold = front * (1 - retreat);      // 1 enquanto está na frente escaneando
+    var micro = Math.sin(p * 40) * 3 * scanHold; // microajuste de enquadramento
+
+    receipt.style.opacity = String(mix(.92, 1, intro));
+    receipt.style.transform = "translate(" + mix(0, -W * .045, scanHold).toFixed(1) + "px," + mix(26, 0, intro).toFixed(1) + "px) rotate(" + mix(-2.5, -1, intro).toFixed(2) + "deg) scale(" + mix(.97, 1, intro).toFixed(3) + ")";
+    receipt.style.filter = "brightness(" + mix(1, .82, scanHold).toFixed(3) + ")";
+
+    /* Entra da direita/baixo, cruza para a esquerda cobrindo a parte do QR
+       da notinha (z-index maior), depois volta para a direita. */
+    var phoneX = mix(W * .78, -W * (mobile ? .10 : .34), front) + mix(0, W * (mobile ? .46 : .66), retreat);
+    var phoneY = mix(120, -6, front) + mix(0, 14, retreat) + micro;
+    phone.style.opacity = String(clamp(front * 1.6));
+    phone.style.transform = "translate(" + phoneX.toFixed(1) + "px," + phoneY.toFixed(1) + "px) rotate(" + mix(9, -2, front).toFixed(2) + "deg) scale(" + mix(.92, 1.07, front).toFixed(3) + ")";
+
+    beam.style.opacity = String(scanHold * .9);
+    camera.style.opacity = String(1 - seg(p, .68, .79));
+    camera.style.transform = "scale(" + mix(1, .92, seg(p, .68, .79)).toFixed(3) + ")";
+    list.style.opacity = String(seg(p, .72, .84));
+    list.style.transform = "translateY(" + mix(22, 0, seg(p, .72, .84)).toFixed(1) + "px)";
+
+    chips.forEach(function (chip, i) {
+      var start = .56 + i * .045;
+      var t = seg(p, start, start + .18);
+      var arc = Math.sin(t * Math.PI) * (mobile ? -54 : -82);
+      var x = mix(0, mobile ? 150 : 280, t);
+      var y = mix(i * 18 - 28, i * 10 - 18, t) + arc;
+      chip.style.opacity = String(t > 0 && t < 1 ? Math.min(1, t * 5, (1 - t) * 5) : 0);
+      chip.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) scale(" + mix(.82, 1.04, t).toFixed(3) + ") rotate(" + mix(-5, 3, t).toFixed(2) + "deg)";
+    });
+    items.forEach(function (item, i) {
+      var t = seg(p, .74 + i * .028, .83 + i * .028);
+      item.style.opacity = String(t);
+      item.style.transform = "translateX(" + mix(28, 0, t).toFixed(1) + "px)";
+    });
+
+    copy.style.opacity = String(1 - shrink * .92);
+    copy.style.transform = "translateY(" + mix(0, -54, shrink).toFixed(1) + "px)";
+    copy.style.pointerEvents = shrink > .55 ? "none" : "";
+    var stageScale = mix(1, mobile ? .42 : .36, shrink);
+    var stageX = mix(0, mobile ? 18 : 150, shrink);
+    var stageY = mix(0, mobile ? 48 : 150, shrink);
+    stage.style.transform = "translate(" + stageX.toFixed(1) + "px," + stageY.toFixed(1) + "px) scale(" + stageScale.toFixed(3) + ")";
+    stage.style.opacity = String(1 - seg(p, .965, 1) * .25);
+
+    if (p < .16) {
+      caption.textContent = "🧾 Sua notinha do mercado";
+      phoneStatus.textContent = "Aponte para o QR Code";
+    } else if (p < .40) {
+      caption.textContent = "📱 Aponte o celular para o QR Code";
+      phoneStatus.textContent = "Enquadrando o QR Code…";
+    } else if (p < .62) {
+      caption.textContent = "✨ Escaneando nota fiscal…";
+      phoneStatus.textContent = "Escaneando nota fiscal…";
+    } else if (p < .82) {
+      caption.textContent = "🛒 Os produtos estão entrando no app…";
+      phoneStatus.textContent = "Lendo os produtos…";
+    } else {
+      caption.textContent = "✅ Sua compra foi adicionada!";
+      phoneStatus.textContent = "Compra adicionada!";
+    }
+
+    var didactic = document.getElementById("como-funciona");
+    var afterStory = rect.bottom < window.innerHeight * .72;
+    var beforeDidacticEnd = !didactic || didactic.getBoundingClientRect().bottom > 140;
+    mini.classList.toggle("is-visible", !reduced && afterStory && beforeDidacticEnd);
+  }
+
+  function requestRender() {
+    if (!ticking) { ticking = true; requestAnimationFrame(function loop() {
+      render();
+      var rect2 = section.getBoundingClientRect();
+      var total2 = Math.max(1, section.offsetHeight - window.innerHeight);
+      var target2 = reduced ? 1 : clamp(-rect2.top / total2);
+      if (Math.abs(target2 - smoothP) > 0.0004) requestAnimationFrame(loop);
+      else ticking = false;
+    }); }
+  }
+  window.addEventListener("scroll", requestRender, { passive: true });
+  window.addEventListener("resize", requestRender);
+  render();
+})();
+</script>
+
+</body>
 </html>
