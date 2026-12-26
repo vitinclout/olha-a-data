@@ -406,6 +406,30 @@ header.topo-escondido{transform:translateY(-115%)!important;pointer-events:none}
  .phone-wrap{right:-5%;bottom:-24%;width:min(540px,76%)}
 }
 
+/* ===== v13: topo compacto moderno + fade (some ao rolar, só volta no topo) ===== */
+header{top:10px;left:10px;right:10px;border-radius:999px;background:rgba(11,18,48,.82);border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 38px rgba(11,18,48,.38),inset 0 1px 0 rgba(255,255,255,.16);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);opacity:1;visibility:visible;transform:translateY(0) scale(1);transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s;will-change:opacity,transform}
+header.topo-escondido{opacity:0!important;visibility:hidden;pointer-events:none!important;transform:translateY(-14px) scale(.985)!important;transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1),visibility 0s linear .45s}
+header .wrap{max-width:none;padding:0 14px}
+.nav{gap:9px;padding:6px 0;flex-wrap:nowrap}
+.nav .logo-redonda{width:58px;height:42px;object-fit:contain;animation:none}
+.marca{font-size:15px;white-space:nowrap}
+.marca small{font-size:8.5px;letter-spacing:.14em}
+.nav nav{flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0}
+.nav nav::-webkit-scrollbar{display:none}
+.nav nav a{font-size:12.5px;padding:7px 9px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.nav nav a:hover{background:rgba(255,255,255,.14)}
+.nav-app-btn,.qr-top-btn{padding:8px 13px!important;font-size:12.5px;animation:none}
+.qr-top-btn svg{width:16px!important;height:16px!important}
+@media(max-width:860px){
+ header{top:8px;left:8px;right:8px}
+ .nav{flex-wrap:nowrap;padding:5px 0}
+ .nav .logo-redonda{width:52px;height:40px}
+ .marca{font-size:14px}
+ .nav nav{order:0;width:auto;margin-left:auto;padding:2px 0}
+ .nav nav a{font-size:12px;padding:7px 8px}
+}
+@media(prefers-reduced-motion:reduce){header{transition:opacity .2s ease,visibility 0s linear .2s}header.topo-escondido{transform:none!important}}
+
 </style>
 </head>
 <body>
@@ -431,10 +455,6 @@ header.topo-escondido{transform:translateY(-115%)!important;pointer-events:none}
       <div class="story-eyebrow">✦ Sua compra organizada</div>
       <h1>Olha a <span>Data</span></h1>
       <p class="story-sub">Sua nota, seus produtos, sempre sob controle!</p>
-      <div class="story-login" aria-label="Entrar no Olha a Data">
-        <a class="story-google" href="app/"><b aria-hidden="true">G</b> Continuar com Google</a>
-        <a class="story-email" href="app/">✉ Entrar com e-mail</a>
-      </div>
     </div>
 
     <div class="story-stage" id="story-stage" aria-hidden="true">
@@ -1048,48 +1068,30 @@ render();mostrarDica();
       })();
     </script>
     <script>
-      /* Topo (header) inteligente do site:
-         - rolando para baixo (descer a página): ESSA PARTE inteira sobe e some;
-         - rolando para cima (voltar): ela reaparece;
-         - perto do início da página: sempre visível. */
+      /* Topo compacto: fade-out ao rolar; NÃO volta ao rolar para cima;
+         fade-in somente ao voltar ao topo da página. */
       (function () {
         var topo = document.querySelector("header");
         if (!topo) return;
         function espacar() {
-          document.body.style.paddingTop = topo.offsetHeight + "px";
+          document.body.style.paddingTop = (topo.offsetHeight + 18) + "px";
         }
         espacar();
         window.addEventListener("resize", espacar);
         window.addEventListener("load", espacar);
-        var ultimoY = window.scrollY || document.documentElement.scrollTop || 0;
-        var acumulado = 0;
         var agendado = false;
-        function mostrar() {
-          topo.classList.remove("topo-escondido");
-          topo.style.transform = "";
-        }
-        function esconder() {
-          topo.classList.add("topo-escondido");
-          topo.style.transform = "translateY(-115%)";
-        }
         function atualizar() {
           agendado = false;
           var y = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
-          var delta = y - ultimoY;
-          ultimoY = y;
-          if (y <= 40) { acumulado = 0; mostrar(); return; }
-          if ((delta > 0 && acumulado < 0) || (delta < 0 && acumulado > 0)) acumulado = 0;
-          acumulado += delta;
-          if (acumulado > 6 && y > 90) { esconder(); acumulado = 0; }
-          else if (acumulado < -6) { mostrar(); acumulado = 0; }
+          if (y <= 4) topo.classList.remove("topo-escondido");
+          else if (y > 24) topo.classList.add("topo-escondido");
         }
         function agendar() {
           if (!agendado) { agendado = true; requestAnimationFrame(atualizar); }
         }
         window.addEventListener("scroll", agendar, { passive: true });
         document.addEventListener("scroll", agendar, { passive: true });
-        document.addEventListener("touchmove", agendar, { passive: true });
-        topo.addEventListener("focusin", mostrar);
+        atualizar();
       })();
     </script>
   <script>
