@@ -190,7 +190,7 @@ header{background:rgba(11,18,48,.88);box-shadow:0 10px 40px rgba(11,18,48,.35)}
 .mensagem-nos button{margin-top:12px;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,var(--sol),#F59E0B);color:#422006;font-weight:950;box-shadow:0 12px 28px rgba(245,158,11,.35)}
 .mensagem-nos button:hover{transform:translateY(-2px)}
 /* Topo inteligente: sobe e some ao descer a página; reaparece ao voltar */
-header{transition:transform .35s ease;will-change:transform}
+header{transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform}
 header.topo-escondido{transform:translateY(-110%);pointer-events:none}
 </style>
 </head>
@@ -205,7 +205,7 @@ header.topo-escondido{transform:translateY(-110%);pointer-events:none}
       <a href="#o-que-somos">O que somos</a>
       <a href="#baixe-o-app">Baixe o app</a>
       <a href="#use-pelo-site">Use pelo site</a>
-      <a href="#fale-conosco">Fale conosco</a><a class="nav-app-btn" href="app/">🌐 Usar pelo navegador</a><a class="qr-top-btn" href="#qr-notinha">📷 Ler QR da notinha</a>
+      <a href="#fale-conosco">Fale conosco</a><a class="nav-app-btn" href="app/">🌐 Usar pelo navegador</a><a class="qr-top-btn" href="#qr-notinha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px;vertical-align:-4px;margin-right:6px"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4M3 12h18"/></svg>Ler QR da notinha</a>
     </nav>
   </div>
 </header>
@@ -401,7 +401,7 @@ header.topo-escondido{transform:translateY(-110%);pointer-events:none}
       <div class="ico" style="font-size:44px">📱</div>
       <h3>Olha a Data para Android</h3>
       <p>Versão 1.0.3 · arquivo APK</p>
-      <a class="btn-download" href="downloads/olha-a-data-v1.0.8.apk" download>⬇️ Baixar o app</a>
+      <a class="btn-download" href="downloads/olha-a-data-v1.0.9.apk" download>⬇️ Baixar o app</a>
       <p style="margin-top:16px"><a href="app/" style="font-weight:900;color:#6D28D9">🌐 Usar pelo navegador</a></p>
       <p style="margin-top:10px;font-size:13px;color:var(--muted)">iPhone: toque em “Usar pelo navegador” e depois em “Adicionar à tela inicial”.</p>
     </div>
@@ -778,7 +778,7 @@ render();mostrarDica();
           var y = Math.max(0, window.scrollY || 0);
           var delta = y - ultimoY;
           ultimoY = y;
-          if (y <= 80) {
+          if (y <= 60) {
             acumulado = 0;
             topo.classList.remove("topo-escondido");
             return;
@@ -787,10 +787,10 @@ render();mostrarDica();
             acumulado = 0;
           }
           acumulado += delta;
-          if (acumulado > 24 && y > topo.offsetHeight) {
+          if (acumulado > 10 && y > 120) {
             topo.classList.add("topo-escondido");
             acumulado = 0;
-          } else if (acumulado < -12) {
+          } else if (acumulado < -8) {
             topo.classList.remove("topo-escondido");
             acumulado = 0;
           }
