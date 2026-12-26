@@ -189,6 +189,9 @@ header{background:rgba(11,18,48,.88);box-shadow:0 10px 40px rgba(11,18,48,.35)}
 .mensagem-nos textarea:focus{border-color:var(--sol);box-shadow:0 0 0 4px rgba(250,204,21,.18)}
 .mensagem-nos button{margin-top:12px;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,var(--sol),#F59E0B);color:#422006;font-weight:950;box-shadow:0 12px 28px rgba(245,158,11,.35)}
 .mensagem-nos button:hover{transform:translateY(-2px)}
+/* Topo inteligente: sobe e some ao descer a página; reaparece ao voltar */
+header{transition:transform .35s ease;will-change:transform}
+header.topo-escondido{transform:translateY(-110%);pointer-events:none}
 </style>
 </head>
 <body>
@@ -756,6 +759,50 @@ render();mostrarDica();
             var r = btn.getBoundingClientRect();
             aplicar(r.left, r.top);
           }
+        });
+      })();
+    </script>
+    <script>
+      /* Topo (header) inteligente do site:
+         - rolando para baixo (descer a página): o topo sobe e some;
+         - rolando para cima (voltar): o topo reaparece;
+         - perto do início da página: sempre visível. */
+      (function () {
+        var topo = document.querySelector("header");
+        if (!topo) return;
+        var ultimoY = window.scrollY || 0;
+        var acumulado = 0;
+        var agendado = false;
+        function atualizar() {
+          agendado = false;
+          var y = Math.max(0, window.scrollY || 0);
+          var delta = y - ultimoY;
+          ultimoY = y;
+          if (y <= 80) {
+            acumulado = 0;
+            topo.classList.remove("topo-escondido");
+            return;
+          }
+          if ((delta > 0 && acumulado < 0) || (delta < 0 && acumulado > 0)) {
+            acumulado = 0;
+          }
+          acumulado += delta;
+          if (acumulado > 24 && y > topo.offsetHeight) {
+            topo.classList.add("topo-escondido");
+            acumulado = 0;
+          } else if (acumulado < -12) {
+            topo.classList.remove("topo-escondido");
+            acumulado = 0;
+          }
+        }
+        window.addEventListener("scroll", function () {
+          if (!agendado) {
+            agendado = true;
+            requestAnimationFrame(atualizar);
+          }
+        }, { passive: true });
+        topo.addEventListener("focusin", function () {
+          topo.classList.remove("topo-escondido");
         });
       })();
     </script>
