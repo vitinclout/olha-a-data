@@ -430,6 +430,15 @@ header .wrap{max-width:none;padding:0 14px}
 }
 @media(prefers-reduced-motion:reduce){header{transition:opacity .2s ease,visibility 0s linear .2s}header.topo-escondido{transform:none!important}}
 
+
+/* Correção 2026-12-26: card do hero isolado da animação (.phone) */
+.hero-phone{background:#fff;color:var(--texto);border-radius:36px;padding:18px;box-shadow:0 30px 60px rgba(0,0,0,.35);max-width:360px;margin-left:auto;width:100%;position:relative;height:auto;transform:rotate(1.5deg);animation:flutua 4.5s ease-in-out infinite;box-sizing:border-box}
+.hero-phone h3{font-size:16px;margin:0 0 10px;color:var(--texto)}
+.hero-phone .mini{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--fundo);border:1px solid var(--linha);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:14px;box-sizing:border-box}
+.hero-phone .mini>span:first-child{min-width:0}
+.hero-phone .mini .selo,.hero-phone .mini b{flex:0 0 auto;text-align:right}
+@media(max-width:860px){.hero-phone{margin:0 auto;max-width:420px}}
+@media(max-width:420px){.hero-phone{transform:none}.hero-phone .mini{font-size:13px;padding:10px}.hero-phone .mini b{max-width:48%}}
 </style>
 </head>
 <body>
@@ -537,7 +546,7 @@ header .wrap{max-width:none;padding:0 14px}
         <span class="badge">⭐ 5 pontos por troca</span>
       </div>
     </div>
-    <div class="phone" aria-label="Exemplo da tela do app">
+    <div class="hero-phone" aria-label="Exemplo da tela do app">
       <h3>⏰ Vencendo primeiro</h3>
       <div class="mini"><span>🥛 Leite integral</span><span class="selo s-vermelho">vence amanhã</span></div>
       <div class="mini"><span>🍌 Banana prata</span><span class="selo s-amarelo">2 dias</span></div>
