@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>Olha a Data — Você na frente | Validade sem desperdício</title>
 <meta name="description" content="Olha a Data avisa antes de vencer, traz a Dica do dia, monta sua lista de compras e permite trocar com vizinhos. Cada troca vale 5 pontos; 500 pontos = 7 dias grátis de MAHEL PREMIUM.">
 <meta property="og:title" content="Olha a Data — Você na frente">
@@ -161,7 +162,7 @@ header{background:rgba(11,18,48,.88);box-shadow:0 10px 40px rgba(11,18,48,.35)}
 .qr-box p,.mahel-box p{color:#ECFDF5}
 .mahel-box p{color:#FEF3C7}
 .qr-tela{background:#fff;color:#052E16;border-radius:24px;padding:20px;text-align:center}
-.qr-mira{font-size:76px;line-height:1;animation:pulso 1.6s infinite}
+.qr-mira{line-height:1;animation:pulso 1.6s infinite}.qr-mira svg{margin-right:0!important}
 .qr-video{width:100%;max-height:300px;border-radius:18px;background:#000;display:none}
 .btn-qr,.btn-mahel{width:100%;margin-top:14px;padding:16px;border-radius:16px;font-weight:950;font-size:16px}
 .btn-qr{background:var(--lima);color:#052E16}.btn-mahel{background:linear-gradient(135deg,#FDE68A,#D97706);color:#1C1503}
@@ -189,9 +190,10 @@ header{background:rgba(11,18,48,.88);box-shadow:0 10px 40px rgba(11,18,48,.35)}
 .mensagem-nos textarea:focus{border-color:var(--sol);box-shadow:0 0 0 4px rgba(250,204,21,.18)}
 .mensagem-nos button{margin-top:12px;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,var(--sol),#F59E0B);color:#422006;font-weight:950;box-shadow:0 12px 28px rgba(245,158,11,.35)}
 .mensagem-nos button:hover{transform:translateY(-2px)}
-/* Topo inteligente: sobe e some ao descer a página; reaparece ao voltar */
-header{transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform}
-header.topo-escondido{transform:translateY(-110%);pointer-events:none}
+/* Topo inteligente: sobe e some ao descer a página; reaparece ao voltar.
+   Fixed (não sticky) para o transform funcionar em todo celular, inclusive iPhone. */
+header{position:fixed;top:0;left:0;right:0;z-index:999;transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform}
+header.topo-escondido{transform:translateY(-115%)!important;pointer-events:none}
 </style>
 </head>
 <body>
@@ -243,8 +245,8 @@ header.topo-escondido{transform:translateY(-110%);pointer-events:none}
   </div>
 </div>
 
-<div class="ticker" aria-hidden="true"><div><span>🔔 NÃO DEIXA VENCER</span><span>⭐ 5 PONTOS POR TROCA</span><span>🧾 LEIA O QR DA NOTINHA</span><span>⇄ TROQUE COM VIZINHOS</span><span>🍃 ECONOMIZE TODO MÊS</span><span>🔔 NÃO DEIXA VENCER</span><span>⭐ 5 PONTOS POR TROCA</span><span>🧾 LEIA O QR DA NOTINHA</span><span>⇄ TROQUE COM VIZINHOS</span><span>🍃 ECONOMIZE TODO MÊS</span></div></div>
-<section id="qr-notinha" style="padding:28px 0 0"><div class="wrap"><div class="qr-box reveal"><div class="qr-grid"><div><h2>🧾 Chegou do mercado? Lê o QR da notinha</h2><p>Aponte a câmera para o QR Code da nota fiscal (NFC-e). O leitor abre aqui no topo do site, sem baixar nada. Depois confira os produtos e as validades antes de salvar.</p><p style="margin-top:10px;font-size:13px">Honesto: a leitura do código já tenta abrir pela câmera do aparelho; a importação automática completa dos itens da NFC-e está em preparação — hoje você confirma os itens no cadastro abaixo.</p></div><div class="qr-tela"><div class="qr-mira">▦</div><b>QR Code da notinha</b><video class="qr-video" id="qr-video" playsinline muted></video><button class="btn-qr" id="btn-qr">📷 Abrir câmera e ler QR</button><button class="btn-sec" id="btn-qr-demo">Ver demonstração com itens de exemplo</button><div class="qr-resultado" id="qr-resultado" role="status"></div></div></div></div></div></section>
+<div class="ticker" aria-hidden="true"><div><span>🔔 NÃO DEIXA VENCER</span><span>⭐ 5 PONTOS POR TROCA</span><span><svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="width:18px;height:18px;vertical-align:-4px;margin-right:6px"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4M3 12h18"/></svg>LEIA O QR DA NOTINHA</span><span>⇄ TROQUE COM VIZINHOS</span><span>🍃 ECONOMIZE TODO MÊS</span><span>🔔 NÃO DEIXA VENCER</span><span>⭐ 5 PONTOS POR TROCA</span><span><svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="width:18px;height:18px;vertical-align:-4px;margin-right:6px"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4M3 12h18"/></svg>LEIA O QR DA NOTINHA</span><span>⇄ TROQUE COM VIZINHOS</span><span>🍃 ECONOMIZE TODO MÊS</span></div></div>
+<section id="qr-notinha" style="padding:28px 0 0"><div class="wrap"><div class="qr-box reveal"><div class="qr-grid"><div><h2><svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="width:30px;height:30px;vertical-align:-4px;margin-right:6px"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4M3 12h18"/></svg>Chegou do mercado? Lê o QR da notinha</h2><p>Aponte a câmera para o QR Code da nota fiscal (NFC-e). O leitor abre aqui no topo do site, sem baixar nada. Depois confira os produtos e as validades antes de salvar.</p><p style="margin-top:10px;font-size:13px">Honesto: a leitura do código já tenta abrir pela câmera do aparelho; a importação automática completa dos itens da NFC-e está em preparação — hoje você confirma os itens no cadastro abaixo.</p></div><div class="qr-tela"><div class="qr-mira"><svg viewBox="0 0 24 24" fill="none" stroke="#052E16" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="width:84px;height:84px;vertical-align:-4px;margin-right:6px"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4M3 12h18"/></svg></div><b>QR Code da notinha</b><video class="qr-video" id="qr-video" playsinline muted></video><button class="btn-qr" id="btn-qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="width:22px;height:22px;vertical-align:-4px;margin-right:6px"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4M3 12h18"/></svg>Abrir câmera e ler QR</button><button class="btn-sec" id="btn-qr-demo">Ver demonstração com itens de exemplo</button><div class="qr-resultado" id="qr-resultado" role="status"></div></div></div></div></div></section>
 <div class="wrap">
   <div class="ad" data-ad-slot="topo"><b>Publicidade</b>Espaço publicitário em preparação<small>Anúncios só entram após aprovação da rede de anúncios e publicação no domínio oficial. Nenhuma receita é prometida.</small></div>
 </div>
@@ -283,7 +285,7 @@ header.topo-escondido{transform:translateY(-110%);pointer-events:none}
             <div><label for="f-valor">Valor pago (R$)</label><input id="f-valor" type="number" min="0" step="0.01" placeholder="0,00"></div>
           </div>
           <button class="btn-app" id="btn-add">Adicionar e acompanhar</button>
-          <button class="btn-sec" id="btn-scan">🧾 Escanear nota (demonstração)</button>
+          <button class="btn-sec" id="btn-scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px;vertical-align:-4px;margin-right:6px"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4M3 12h18"/></svg>Escanear nota (demonstração)</button>
           <p style="font-size:12px;color:var(--muted);margin-top:8px">A demonstração adiciona itens de exemplo. A leitura real da nota fiscal (QR Code da NFC-e) está em preparação.</p>
           <div class="dica" id="dicas">
             <h3>💡 Dica do dia</h3>
@@ -764,46 +766,47 @@ render();mostrarDica();
     </script>
     <script>
       /* Topo (header) inteligente do site:
-         - rolando para baixo (descer a página): o topo sobe e some;
-         - rolando para cima (voltar): o topo reaparece;
+         - rolando para baixo (descer a página): ESSA PARTE inteira sobe e some;
+         - rolando para cima (voltar): ela reaparece;
          - perto do início da página: sempre visível. */
       (function () {
         var topo = document.querySelector("header");
         if (!topo) return;
-        var ultimoY = window.scrollY || 0;
+        function espacar() {
+          document.body.style.paddingTop = topo.offsetHeight + "px";
+        }
+        espacar();
+        window.addEventListener("resize", espacar);
+        window.addEventListener("load", espacar);
+        var ultimoY = window.scrollY || document.documentElement.scrollTop || 0;
         var acumulado = 0;
         var agendado = false;
+        function mostrar() {
+          topo.classList.remove("topo-escondido");
+          topo.style.transform = "";
+        }
+        function esconder() {
+          topo.classList.add("topo-escondido");
+          topo.style.transform = "translateY(-115%)";
+        }
         function atualizar() {
           agendado = false;
-          var y = Math.max(0, window.scrollY || 0);
+          var y = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
           var delta = y - ultimoY;
           ultimoY = y;
-          if (y <= 60) {
-            acumulado = 0;
-            topo.classList.remove("topo-escondido");
-            return;
-          }
-          if ((delta > 0 && acumulado < 0) || (delta < 0 && acumulado > 0)) {
-            acumulado = 0;
-          }
+          if (y <= 40) { acumulado = 0; mostrar(); return; }
+          if ((delta > 0 && acumulado < 0) || (delta < 0 && acumulado > 0)) acumulado = 0;
           acumulado += delta;
-          if (acumulado > 10 && y > 120) {
-            topo.classList.add("topo-escondido");
-            acumulado = 0;
-          } else if (acumulado < -8) {
-            topo.classList.remove("topo-escondido");
-            acumulado = 0;
-          }
+          if (acumulado > 6 && y > 90) { esconder(); acumulado = 0; }
+          else if (acumulado < -6) { mostrar(); acumulado = 0; }
         }
-        window.addEventListener("scroll", function () {
-          if (!agendado) {
-            agendado = true;
-            requestAnimationFrame(atualizar);
-          }
-        }, { passive: true });
-        topo.addEventListener("focusin", function () {
-          topo.classList.remove("topo-escondido");
-        });
+        function agendar() {
+          if (!agendado) { agendado = true; requestAnimationFrame(atualizar); }
+        }
+        window.addEventListener("scroll", agendar, { passive: true });
+        document.addEventListener("scroll", agendar, { passive: true });
+        document.addEventListener("touchmove", agendar, { passive: true });
+        topo.addEventListener("focusin", mostrar);
       })();
     </script>
   </body>
