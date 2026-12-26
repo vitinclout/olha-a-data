@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Olha a Data — Compre melhor. Desperdice menos.</title>
+<meta name="theme-color" content="#0B1230"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Olha a Data">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--azul:#0B1230;--roxo:#7C3AED;--roxo2:#A855F7;--lilas:#C4B5FD;--ouro:#F5C542;--ouro2:#B8860B}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#05071a;color:#fff;overflow:hidden}
+#app{max-width:480px;margin:0 auto;height:100dvh;position:relative;background:radial-gradient(700px 420px at 90% -10%,#5B21B6 0,transparent 60%),linear-gradient(165deg,#160b3d,#0B1230 55%,#1e0a4a);box-shadow:0 0 60px rgba(124,58,237,.45)}
+.screen{position:absolute;inset:0;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 20px 110px;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+/* splash */
+#splash{display:flex;flex-direction:column;align-items:center;text-align:center;z-index:30;background:radial-gradient(600px 400px at 15% 0,#7C3AED88,transparent 60%),radial-gradient(600px 400px at 90% 100%,#A855F766,transparent 60%),linear-gradient(165deg,#1e0a4a,#0B1230 60%,#2a0a5e);transition:transform .55s cubic-bezier(.7,0,.2,1),opacity .55s}
+#splash.sai{transform:translateX(-105%);opacity:.4;pointer-events:none}
+#splash .logo-card{background:transparent;padding:0;margin-top:4vh;animation:flutua 3.2s ease-in-out infinite}
+#splash img.logo{width:min(82vw,340px);display:block;filter:drop-shadow(0 0 14px rgba(168,85,247,.45)) drop-shadow(0 18px 28px rgba(0,0,0,.45))}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+#splash h1{font-size:52px;font-weight:950;line-height:1.02;margin-top:10px}
+#splash h1 span{color:var(--roxo2)}
+#splash .slogan{font-size:19px;font-weight:800;color:#EDE9FE;margin:14px 0 20px;line-height:1.35}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border-radius:999px;border:0;font:inherit;font-weight:900;font-size:16px;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-roxo{background:linear-gradient(135deg,var(--roxo2),var(--roxo));color:#fff;box-shadow:0 14px 32px rgba(124,58,237,.55)}
+.btn-linha{background:transparent;color:#fff;border:2px solid #ffffff55;margin-top:12px}
+.btn-ouro{background:linear-gradient(135deg,#FFE29A,var(--ouro) 55%,#D99A16);color:#231a00;box-shadow:0 12px 28px rgba(245,197,66,.35)}
+
+/* termos de uso */
+.aceite{display:flex;gap:11px;align-items:flex-start;text-align:left;background:#ffffff12;border:1px solid #ffffff2e;border-radius:18px;padding:13px 14px;margin:16px 0 4px;font-size:14px;font-weight:700;color:#EDE9FE;line-height:1.4;cursor:pointer;width:100%}
+.aceite input{width:23px;height:23px;flex:0 0 auto;margin:0;accent-color:#7C3AED;cursor:pointer}
+.aceite button{background:none;border:0;color:#fff;font:inherit;font-weight:950;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+.btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+#termos{position:absolute;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(3,4,18,.72);backdrop-filter:blur(5px);padding:14px}
+#termos.aberto{display:flex}
+.termos-card{background:linear-gradient(170deg,#1d1145,#0B1230);border:1px solid #ffffff33;border-radius:28px;max-height:88dvh;width:100%;display:flex;flex-direction:column;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.termos-topo{display:flex;align-items:center;gap:10px;padding:18px 20px 10px}
+.termos-topo h2{font-size:22px;font-weight:950}
+.termos-texto{overflow-y:auto;padding:4px 20px 14px;text-align:left;color:#E7E3FF;font-size:14px;line-height:1.55}
+.termos-texto h3{color:#fff;font-size:15px;margin:16px 0 4px}
+.termos-acoes{padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #ffffff22}
+.ou{margin:12px 0 4px;color:var(--lilas);font-weight:700;font-size:13px}
+.nota{margin-top:auto;padding-top:26px;color:#A5A0C8;font-size:12px;line-height:1.5}
+/* pager abas deslizar */
+#pager{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;touch-action:pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#pager::-webkit-scrollbar{display:none}
+.pagina{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden}
+.pagina .screen{touch-action:pan-y}
+.topo{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.topo img{width:64px;height:auto}
+.topo .logo-chip{background:transparent;padding:0}
+.topo .logo-chip img{width:118px;display:block;filter:drop-shadow(0 0 8px rgba(168,85,247,.4))}
+.topo img.mahel-mini{width:74px;height:auto;object-fit:contain;background:transparent;margin-left:auto;filter:drop-shadow(0 6px 14px rgba(245,197,66,.35))}
+.topo .marca{font-weight:950;font-size:19px;line-height:1.05}
+.sino{margin-left:auto;position:relative;background:#ffffff14;border:1px solid #ffffff2a;width:46px;height:46px;border-radius:50%;font-size:20px;color:#fff;cursor:pointer}
+.sino b{position:absolute;top:-4px;right:-4px;background:#DC2626;color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+h2.ola{font-size:34px;font-weight:950;line-height:1.1}
+.sub{color:#DDD6FE;font-weight:700;margin:6px 0 20px;font-size:16px}
+.card{background:linear-gradient(160deg,#ffffff17,#ffffff08);border:1px solid #ffffff26;border-radius:26px;padding:20px;backdrop-filter:blur(6px);box-shadow:0 18px 40px rgba(0,0,0,.35);margin-bottom:16px}
+.donut-wrap{display:flex;align-items:center;gap:18px}
+.donut{width:150px;height:150px;flex:0 0 auto}
+.legenda{font-weight:800;font-size:14px;line-height:2}
+.legenda i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+.dica{display:flex;gap:14px;align-items:center}
+.dica .lamp{font-size:34px}
+.dica b{color:var(--ouro)}
+.dica p{color:#EDE9FE;font-size:14px}
+.linha{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff1c}
+.linha:last-child{border:0}
+.emoji{font-size:30px;background:#fff;border-radius:16px;width:54px;height:54px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.linha .nome{font-weight:900}.linha small{color:var(--lilas);font-weight:700}
+.pill{margin-left:auto;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:900;background:#DC2626;color:#fff;white-space:nowrap}
+.pill.am{background:#D97706}.pill.az{background:#2563EB}.pill.vd{background:#16A34A}
+input,select{width:100%;padding:14px;border-radius:16px;border:1px solid #ffffff33;background:#ffffff12;color:#fff;font:inherit;font-weight:700;margin-bottom:10px}
+input::placeholder{color:#B8B2D9}input[type=date]{color-scheme:dark}
+h3.sec{font-size:20px;font-weight:950;margin:22px 0 10px}
+.vazio{color:var(--lilas);font-weight:700;text-align:center;padding:18px 0}
+/* pontos MAHEL */
+.pagina.pontos{background:radial-gradient(600px 380px at 50% -8%,#8a6a144d,transparent 60%),linear-gradient(170deg,#171204,#050505 55%,#141002)}
+.voltar{background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+.titulo-topo{font-size:19px;font-weight:900}
+.info{margin-left:auto;background:none;border:2px solid #ffffff66;color:#fff;width:30px;height:30px;border-radius:50%;font-weight:900;cursor:pointer}
+.mahel-logo{text-align:center;margin:2px 0 18px}
+.mahel-logo img{width:min(62vw,245px);display:block;margin:0 auto;background:transparent;filter:drop-shadow(0 10px 26px rgba(245,197,66,.35))}
+.card-ouro{background:linear-gradient(160deg,#241a05,#100c02);border:1px solid #f5c54255;border-radius:26px;padding:22px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.6),inset 0 1px 0 #ffe29a33;margin-bottom:16px}
+.card-ouro .rot{font-size:19px;font-weight:900}
+.card-ouro .num{font-size:52px;font-weight:950;color:var(--ouro);line-height:1.15}
+.barra{height:12px;background:#ffffff22;border-radius:999px;overflow:hidden;margin-top:12px}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#D99A16,var(--ouro),#FFE29A);border-radius:999px;transition:width .6s}
+.regra{display:flex;gap:14px;text-align:left;align-items:flex-start}
+.regra .ic{font-size:34px}
+.regra b{font-size:17px}.regra p{color:#E7DDBE;font-size:14px;margin-top:3px}
+/* trocas */
+.troca-hero{text-align:center}
+.troca-hero .par{font-size:76px;line-height:1.15}
+.troca-hero .par span{color:var(--roxo2);font-size:56px;vertical-align:middle}
+.fab{position:absolute;right:20px;bottom:104px;width:62px;height:62px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--roxo2),var(--roxo));color:#fff;font-size:28px;box-shadow:0 16px 34px rgba(124,58,237,.6);cursor:pointer;z-index:5}
+/* nav */
+nav#abas{position:absolute;left:0;right:0;bottom:0;z-index:20;display:flex;background:rgba(8,10,36,.94);backdrop-filter:blur(10px);border-top:1px solid #ffffff22;padding:8px 6px calc(10px + env(safe-area-inset-bottom))}
+nav#abas button{flex:1;background:none;border:0;color:#A5A0C8;font:inherit;font-size:11px;font-weight:800;cursor:pointer;padding:6px 0;border-radius:16px}
+nav#abas button .ic{display:block;font-size:23px;line-height:1.25}
+nav#abas button.ativa{color:#fff;background:linear-gradient(160deg,#7C3AED55,#7C3AED22)}
+#toast{position:absolute;left:50%;bottom:104px;transform:translate(-50%,20px);background:#fff;color:#1E1B33;font-weight:900;padding:13px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:40;max-width:88%;text-align:center;box-shadow:0 16px 36px rgba(0,0,0,.4)}
+#toast.mostra{opacity:1;transform:translate(-50%,0)}
+#instalar{display:none;margin-top:12px}
+@media(min-width:520px){#app{border-left:1px solid #ffffff22;border-right:1px solid #ffffff22}}
+</style></head><body>
+<div id="app">
+  <!-- SPLASH / LOGIN -->
+  <section id="splash" class="screen">
+    <div class="logo-card"><img class="logo" src="logo-oficial.png" alt="Olha a Data"></div>
+    <p class="slogan">Compre melhor.<br>Desperdice menos.</p>
+    <button class="btn btn-roxo" id="btn-google" disabled>G&nbsp; Fazer login ou conectar com Google</button>
+    <div class="ou">OU</div>
+    <button class="btn btn-linha" id="btn-entrar" disabled>➜&nbsp; Entrar com a minha conta</button>
+    <label class="aceite" for="aceite-termos"><input type="checkbox" id="aceite-termos">
+      <span>Li e aceito os <button type="button" id="abrir-termos">Termos de Uso</button> para criar minha conta e usar o Olha a Data.</span></label>
+    <button class="btn btn-linha" id="instalar">📲&nbsp; Instalar o app neste aparelho</button>
+    <p class="nota">Seus produtos ficam salvos neste aparelho.<br>Criado por VICTOR COSTA ALVES · Você na frente 💜</p>
+  </section>
+
+
+  <!-- TERMOS DE USO -->
+  <div id="termos" role="dialog" aria-modal="true" aria-labelledby="termos-titulo">
+    <div class="termos-card">
+      <div class="termos-topo"><span style="font-size:26px">📄</span><h2 id="termos-titulo">Termos de Uso</h2>
+        <button class="info" id="fechar-termos" aria-label="Fechar">✕</button></div>
+      <div class="termos-texto">
+        <p><b>Olha a Data</b> — criado por VICTOR COSTA ALVES. Ao criar sua conta e usar o app, você aceita estes termos.</p>
+        <h3>1. O que o app faz</h3><p>Ajuda a acompanhar validades, montar lista de compras, receber dicas e registrar trocas com a vizinhança. É uma ferramenta de organização: confira sempre a validade impressa na embalagem.</p>
+        <h3>2. Sua conta e seus dados</h3><p>Nesta versão, produtos, trocas e pontos ficam salvos neste aparelho. Não compartilhe sua conta nem cadastre dados de outra pessoa sem autorização.</p>
+        <h3>3. Trocas e chat</h3><p>Troque apenas produtos próprios, dentro da validade e em boas condições. O chat só abre se a outra pessoa autorizar. Encontros e entregas são de responsabilidade dos participantes.</p>
+        <h3>4. Pontos MAHEL</h3><p>Cada troca confirmada vale 5 pontos. Com 500 pontos, você pode resgatar 7 dias de MAHEL PREMIUM, sem cobrança automática. Pontos não são dinheiro, não podem ser vendidos e a sincronização automática está em preparação.</p>
+        <h3>5. Uso correto</h3><p>Não use o app para fraude, spam, ofensa ou qualquer atividade ilegal. Contas que quebrarem estas regras podem ser limitadas ou encerradas.</p>
+        <h3>6. Planos e anúncios</h3><p>O plano gratuito pode exibir anúncios. Recursos pagos, quando existirem, só serão cobrados com seu aceite e confirmação de pagamento.</p>
+        <h3>7. Disponibilidade</h3><p>O app pode passar por manutenção e melhorias. Avisos de validade dependem das datas que você cadastrar.</p>
+        <h3>8. Contato</h3><p>WhatsApp (21) 98020-1557 · mahelsystems@gmail.com · www.mahelsystems.com.br</p>
+        <p style="margin-top:14px;color:#A5A0C8">Versão de 25/12/2026.</p>
+      </div>
+      <div class="termos-acoes">
+        <button class="btn btn-roxo" id="aceitar-termos">Li e aceito os Termos de Uso</button>
+        <button class="btn btn-linha" id="recusar-termos">Agora não</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABAS DESLIZANDO -->
+  <div id="pager">
+    <!-- INÍCIO -->
+    <div class="pagina"><section class="screen">
+      <div class="topo"><div class="logo-chip"><img src="logo-oficial.png" alt="Olha a Data"></div>
+        <button class="sino" id="sino" aria-label="Avisos">🔔<b id="sino-num">0</b></button></div>
+      <h2 class="ola">Olá, Victor! 👋</h2>
+      <p class="sub">Sua casa mais organizada<br>e seu bolso mais feliz!</p>
+      <div class="card"><div class="donut-wrap">
+        <svg class="donut" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#ffffff22" stroke-width="15"/>
+        <circle id="donut-arco" cx="60" cy="60" r="50" fill="none" stroke="url(#g)" stroke-width="15" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/>
+        <defs><linearGradient id="g"><stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs>
+        <text id="donut-num" x="60" y="60" text-anchor="middle" fill="#fff" font-size="34" font-weight="900">0</text>
+        <text x="60" y="80" text-anchor="middle" fill="#C4B5FD" font-size="8" font-weight="700">produtos próximos</text>
+        <text x="60" y="92" text-anchor="middle" fill="#C4B5FD" font-size="8" font-weight="700">do vencimento</text></svg>
+        <div class="legenda">
+          <div><i style="background:#DC2626"></i>Até 3 dias · <span id="lg3">0</span></div>
+          <div><i style="background:#F59E0B"></i>Até 7 dias · <span id="lg7">0</span></div>
+          <div><i style="background:#38BDF8"></i>Até 30 dias · <span id="lg30">0</span></div>
+        </div></div>
+        <button class="btn btn-roxo" style="margin-top:16px" data-ir="0">Ver detalhes →</button></div>
+      <div class="card dica"><div class="lamp">💡</div><div><b>Dica do dia</b><p id="dica-txt">Armazene frutas na geladeira para durar mais tempo!</p></div><div style="font-size:44px">🍓</div></div>
+      <h3 class="sec">Próximos vencimentos</h3>
+      <div class="card" id="lista-venc"><p class="vazio">Nenhum produto ainda.<br>Adicione o primeiro aqui embaixo 👇</p></div>
+      <h3 class="sec">➕ Adicionar produto</h3>
+      <div class="card">
+        <input id="f-nome" placeholder="Nome do produto (ex.: Leite)">
+        <input id="f-validade" type="date" aria-label="Data de validade">
+        <button class="btn btn-roxo" id="btn-add">Salvar produto</button>
+      </div>
+      <h3 class="sec">🛒 Lista de compras</h3>
+      <div class="card"><div id="lista-compras"><p class="vazio">Lista vazia por enquanto.</p></div>
+        <input id="f-compra" placeholder="Adicionar item à lista" style="margin-top:10px">
+        <button class="btn btn-linha" id="btn-compra">Adicionar à lista</button></div>
+    </section></div>
+
+    <!-- PONTOS MAHEL -->
+    <div class="pagina pontos"><section class="screen">
+      <div class="topo"><button class="voltar" data-ir="0">←</button><span class="titulo-topo">Meus Pontos</span>
+        <button class="info" id="pontos-info">i</button></div>
+      <div class="mahel-logo"><img src="logo-mahel.png" alt="MAHEL SYSTEMS"></div>
+      <div class="card-ouro"><div class="rot">Seus Pontos</div><div class="num"><span id="pts-num">0</span> / 500</div>
+        <div class="barra"><i id="pts-barra"></i></div>
+        <p style="color:#C9B37E;font-weight:700;margin-top:10px" id="pts-faltam">Faltam 500 pontos</p></div>
+      <div class="card-ouro regra"><div class="ic">⚡</div><div><b>Cada troca vale<br>5 pontos!</b>
+        <p>Troque produtos com seus vizinhos e acumule pontos para ganhar recompensas.</p></div></div>
+      <div class="card-ouro regra"><div class="ic">👑</div><div><b>500 pontos =<br>7 dias de MAHEL PREMIUM!</b>
+        <p>Sem cobrança automática. Pontos não são dinheiro.</p></div></div>
+      <input id="mahel-email" type="email" placeholder="Seu e-mail da MAHEL SYSTEMS">
+      <button class="btn btn-ouro" id="btn-mahel">🔗&nbsp; Conectar com a MAHEL</button>
+      <p class="nota" style="text-align:center">Use o mesmo e-mail nas duas contas.<br>Sincronização automática em preparação — nesta versão os pontos ficam neste aparelho.</p>
+    </section></div>
+
+    <!-- DICAS -->
+    <div class="pagina"><section class="screen">
+      <div class="topo"><span style="font-size:30px">💡</span><span class="titulo-topo">Dicas</span>
+        <button class="info" data-ir="0">i</button></div>
+      <h2 class="ola">Economize sem<br>desperdiçar 💜</h2>
+      <p class="sub">Uma dica nova todo dia pra você.</p>
+      <div class="card dica"><div class="lamp">🍓</div><div><b>Dica do dia</b><p id="dica-txt2"></p></div></div>
+      <div class="card"><h3 class="sec" style="margin-top:0">Como funciona</h3>
+        <div class="linha"><div class="emoji">👀</div><div><div class="nome">1. Olhe</div><small>Veja o que vence primeiro</small></div></div>
+        <div class="linha"><div class="emoji">🍳</div><div><div class="nome">2. Use</div><small>Cozinhe antes de vencer</small></div></div>
+        <div class="linha"><div class="emoji">🔄</div><div><div class="nome">3. Troque</div><small>Troque com vizinhos e ganhe 5 pontos</small></div></div></div>
+      <div class="card"><h3 class="sec" style="margin-top:0">Dicas rápidas</h3><div id="dicas-lista"></div></div>
+    </section></div>
+
+    <!-- TROCAS -->
+    <div class="pagina"><section class="screen">
+      <div class="topo"><span style="font-size:28px">🔄</span><span class="titulo-topo">Trocas</span>
+        <img class="mahel-mini" src="logo-mahel.png" alt="MAHEL SYSTEMS">
+        <button class="info" id="trocas-info" style="margin-left:0">i</button></div>
+      <h2 class="ola">Troque, ganhe pontos!</h2>
+      <p class="sub">Compartilhe o que não precisa<br>e ajude sua comunidade.</p>
+      <div class="card troca-hero"><div class="par">🍎 <span>🔄</span> 🥛</div>
+        <p style="font-weight:900;font-size:17px;margin:8px 0 14px">⭐ Cada troca = 5 pontos</p>
+        <button class="btn btn-roxo" id="btn-nova-troca">🔄&nbsp; Nova Troca</button></div>
+      <div class="card" id="form-troca" style="display:none">
+        <input id="t-item" placeholder="O que você vai trocar? (ex.: Maçã)">
+        <button class="btn btn-roxo" id="btn-confirmar-troca">Confirmar troca feita (+5 pts)</button>
+        <p class="nota" style="text-align:center">Chat só abre se a outra pessoa autorizar.</p></div>
+      <h3 class="sec">Minhas Trocas</h3>
+      <div class="card" id="lista-trocas"><p class="vazio">Nenhuma troca ainda.<br>A primeira vale 5 pontos ⭐</p></div>
+    </section>
+    <button class="fab" id="fab-troca" aria-label="Nova troca">🔄</button></div>
+
+    <!-- PERFIL / MAIS -->
+    <div class="pagina"><section class="screen">
+      <div class="topo"><div class="logo-chip"><img src="logo-oficial.png" alt="Olha a Data"></div><span class="titulo-topo">Perfil</span></div>
+      <h2 class="ola">Olá, Victor! 👋</h2>
+      <p class="sub">Fundador do Olha a Data e da MAHEL SYSTEMS.</p>
+      <div class="card">
+        <div class="linha"><div class="emoji">⭐</div><div><div class="nome"><span id="perfil-pts">0</span> pontos</div><small>500 = 7 dias de MAHEL PREMIUM</small></div></div>
+        <div class="linha"><div class="emoji">📦</div><div><div class="nome"><span id="perfil-prod">0</span> produtos</div><small>acompanhando a validade</small></div></div>
+        <div class="linha"><div class="emoji">🔄</div><div><div class="nome"><span id="perfil-trocas">0</span> trocas</div><small>com a vizinhança</small></div></div></div>
+      <button class="btn btn-roxo" id="btn-site">🌐&nbsp; Abrir o site Olha a Data</button>
+      <button class="btn btn-linha" id="btn-mahel-site">⭐&nbsp; Conhecer a MAHEL SYSTEMS</button>
+      <button class="btn btn-linha" id="btn-termos-perfil">📄&nbsp; Termos de Uso</button>
+      <button class="btn btn-linha" id="btn-sair">Sair para a tela inicial</button>
+      <p class="nota" style="text-align:center">Olha a Data — Você na frente 💜<br>Criado por VICTOR COSTA ALVES<br>WhatsApp (21) 98020-1557 · mahelsystems@gmail.com</p>
+    </section></div>
+  </div>
+
+  <nav id="abas">
+    <button data-ir="0" class="ativa"><span class="ic">🏠</span>Início</button>
+    <button data-ir="1"><span class="ic">⭐</span>Pontos</button>
+    <button data-ir="2"><span class="ic">💡</span>Dicas</button>
+    <button data-ir="3"><span class="ic">🔄</span>Trocas</button>
+    <button data-ir="4"><span class="ic">👤</span>Perfil</button>
+  </nav>
+  <div id="toast"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const gravar=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let produtos=ler('od-produtos',[]),trocas=ler('od-trocas',[]),compras=ler('od-compras',[]);
+const pontos=()=>trocas.length*5;
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('mostra');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('mostra'),2600)}
+const dias=iso=>Math.ceil((new Date(iso+'T12:00')-new Date(new Date().toDateString()))/864e5);
+const emoji=n=>{n=n.toLowerCase();for(const[k,e]of[['leite','🥛'],['tomate','🍎'],['maç','🍎'],['ovo','🥚'],['pão','🍞'],['queijo','🧀'],['iogurte','🍦'],['arroz','🍚'],['frango','🍗'],['carne','🥩'],['banana','🍌'],['morango','🍓'],['alface','🥬'],['manteiga','🧈']])if(n.includes(k))return e;return'📦'};
+function render(){
+  const ord=[...produtos].sort((a,b)=>a.validade.localeCompare(b.validade));
+  const c3=ord.filter(p=>dias(p.validade)<=3).length,c7=ord.filter(p=>dias(p.validade)>3&&dias(p.validade)<=7).length,c30=ord.filter(p=>dias(p.validade)>7&&dias(p.validade)<=30).length;
+  $('#lg3').textContent=c3;$('#lg7').textContent=c7;$('#lg30').textContent=c30;
+  const tot=c3+c7+c30;$('#donut-num').textContent=tot;$('#sino-num').textContent=c3;
+  $('#donut-arco').style.strokeDashoffset=314-(produtos.length?314*Math.min(1,tot/Math.max(produtos.length,1)):0);
+  $('#lista-venc').innerHTML=ord.length?ord.map(p=>{const d=dias(p.validade);
+    const pill=d<0?['Vencido','']:d===0?['Vence hoje','']:d<=3?['Em '+d+(d===1?' dia':' dias'),'']:d<=7?['Em '+d+' dias','am']:['Em '+d+' dias','az'];
+    return `<div class="linha"><div class="emoji">${emoji(p.nome)}</div><div><div class="nome">${p.nome}</div><small>${p.validade.split('-').reverse().join('/')}</small></div><span class="pill ${pill[1]}">${pill[0]}</span></div>`}).join('')
+    :'<p class="vazio">Nenhum produto ainda.<br>Adicione o primeiro aqui embaixo 👇</p>';
+  const pts=pontos();$('#pts-num').textContent=pts;$('#pts-barra').style.width=Math.min(100,pts/5)+'%';
+  $('#pts-faltam').textContent=pts>=500?'🎉 Você já pode resgatar 7 dias de MAHEL PREMIUM!':'Faltam '+(500-pts)+' pontos para 7 dias de MAHEL PREMIUM';
+  $('#lista-trocas').innerHTML=trocas.length?[...trocas].reverse().map(t=>`<div class="linha"><div class="emoji">${emoji(t.item)}</div><div><div class="nome">Troca realizada</div><small>${t.item} · ${t.data}</small></div><span class="pill vd">+5 pts</span></div>`).join('')
+    :'<p class="vazio">Nenhuma troca ainda.<br>A primeira vale 5 pontos ⭐</p>';
+  $('#lista-compras').innerHTML=compras.length?compras.map((c,i)=>`<div class="linha"><div class="emoji">🛒</div><div class="nome">${c}</div><button class="pill vd" data-compra="${i}">Comprei ✓</button></div>`).join('')
+    :'<p class="vazio">Lista vazia por enquanto.</p>';
+  $$('[data-compra]').forEach(b=>b.onclick=()=>{compras.splice(+b.dataset.compra,1);gravar('od-compras',compras);render();toast('Item comprado 🛒')});
+  $('#perfil-pts').textContent=pts;$('#perfil-prod').textContent=produtos.length;$('#perfil-trocas').textContent=trocas.length;
+}
+const DICAS=['Armazene frutas na geladeira para durar mais tempo!','Congele o pão fatiado: dura semanas e torra direto.','Folhas verdes duram mais com papel toalha na caixa.','Leite aberto: consuma em até 3 dias, sempre gelado.','Ovos duram mais na prateleira da geladeira, não na porta.','Sobrou comida? Congele em porções no mesmo dia.','Confira a validade antes de comprar em promoção.'];
+const dica=DICAS[new Date().getDate()%DICAS.length];$('#dica-txt').textContent=dica;$('#dica-txt2').textContent=dica;
+$('#dicas-lista').innerHTML=DICAS.map(d=>`<div class="linha"><div class="emoji">💡</div><div><small style="color:#EDE9FE;font-size:14px">${d}</small></div></div>`).join('');
+/* navegação deslizando */
+const pager=$('#pager');
+function ir(i){pager.scrollTo({left:i*pager.clientWidth,behavior:'smooth'})}
+$$('[data-ir]').forEach(b=>b.onclick=()=>ir(+b.dataset.ir));
+pager.addEventListener('scroll',()=>{const i=Math.round(pager.scrollLeft/pager.clientWidth);
+  $$('#abas button').forEach((b,j)=>b.classList.toggle('ativa',i===j))},{passive:true});
+/* arrastar pro lado troca de aba (vertical continua rolando a página) */
+let arrasto=null,suprimirClique=false;
+pager.addEventListener('pointerdown',e=>{if(e.target.closest('input,textarea,select'))return;
+  arrasto={id:e.pointerId,x:e.clientX,y:e.clientY,scroll:pager.scrollLeft,ativo:false,dx:0}});
+pager.addEventListener('pointermove',e=>{if(!arrasto||e.pointerId!==arrasto.id)return;
+  const dx=e.clientX-arrasto.x,dy=e.clientY-arrasto.y;arrasto.dx=dx;
+  if(!arrasto.ativo&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2){arrasto.ativo=true;pager.style.scrollBehavior='auto'}
+  if(arrasto.ativo){e.preventDefault();pager.scrollLeft=arrasto.scroll-dx}},{passive:false});
+const fimArrasto=e=>{if(!arrasto||e.pointerId!==arrasto.id)return;
+  if(arrasto.ativo){const inicio=Math.round(arrasto.scroll/pager.clientWidth);
+    const alvo=Math.max(0,Math.min(4,inicio+(arrasto.dx<-50?1:arrasto.dx>50?-1:0)));
+    suprimirClique=true;setTimeout(()=>suprimirClique=false,350);
+    pager.style.scrollBehavior='smooth';ir(alvo)}
+  arrasto=null};
+pager.addEventListener('pointerup',fimArrasto);pager.addEventListener('pointercancel',fimArrasto);
+pager.addEventListener('click',e=>{if(suprimirClique){e.preventDefault();e.stopPropagation()}},true);
+/* splash */
+const entrar=()=>{if(!$('#aceite-termos').checked)return toast('Aceite os Termos de Uso para continuar 📄');
+  $('#splash').classList.add('sai');setTimeout(()=>$('#splash').style.display='none',600)};
+const sincronizarAceite=()=>{const ok=$('#aceite-termos').checked;
+  $('#btn-entrar').disabled=!ok;$('#btn-google').disabled=!ok;
+  if(ok)localStorage.setItem('od-termos-v1','aceito-2026-12-25');else localStorage.removeItem('od-termos-v1')};
+$('#aceite-termos').checked=localStorage.getItem('od-termos-v1')==='aceito-2026-12-25';
+$('#aceite-termos').onchange=sincronizarAceite;sincronizarAceite();
+const abrirTermos=e=>{if(e){e.preventDefault();e.stopPropagation()}$('#termos').classList.add('aberto')};
+const fecharTermos=()=>$('#termos').classList.remove('aberto');
+$('#abrir-termos').onclick=abrirTermos;$('#btn-termos-perfil').onclick=abrirTermos;
+$('#fechar-termos').onclick=fecharTermos;$('#recusar-termos').onclick=fecharTermos;
+$('#termos').onclick=e=>{if(e.target.id==='termos')fecharTermos()};
+$('#aceitar-termos').onclick=()=>{$('#aceite-termos').checked=true;sincronizarAceite();fecharTermos();toast('Termos aceitos 💜 Agora você pode entrar')};
+$('#btn-entrar').onclick=entrar;
+$('#btn-google').onclick=()=>{if(!$('#aceite-termos').checked)return toast('Aceite os Termos de Uso para continuar 📄');
+  toast('Login Google em preparação — entre com sua conta 💜')};
+$('#btn-sair').onclick=()=>{const s=$('#splash');s.style.display='flex';requestAnimationFrame(()=>s.classList.remove('sai'));ir(0)};
+/* ações */
+$('#btn-add').onclick=()=>{const nome=$('#f-nome').value.trim(),v=$('#f-validade').value;
+  if(!nome||!v)return toast('Preencha nome e validade 📅');
+  produtos.push({nome,validade:v});gravar('od-produtos',produtos);$('#f-nome').value='';render();toast(nome+' salvo! Avisaremos antes de vencer 💜')};
+$('#btn-compra').onclick=()=>{const v=$('#f-compra').value.trim();if(!v)return toast('Escreva o item 🛒');
+  compras.push(v);gravar('od-compras',compras);$('#f-compra').value='';render();toast('Adicionado à lista 🛒')};
+const abrirTroca=()=>{$('#form-troca').style.display='block';$('#t-item').focus()};
+$('#btn-nova-troca').onclick=abrirTroca;$('#fab-troca').onclick=abrirTroca;
+$('#btn-confirmar-troca').onclick=()=>{const item=$('#t-item').value.trim()||'Produto';
+  trocas.push({item,data:new Date().toLocaleDateString('pt-BR')});gravar('od-trocas',trocas);
+  $('#t-item').value='';$('#form-troca').style.display='none';render();toast('Troca registrada: +5 pontos ⭐')};
+$('#btn-mahel').onclick=()=>{const e=$('#mahel-email').value.trim();
+  if(!e.includes('@'))return toast('Digite seu e-mail da MAHEL ⭐');
+  localStorage.setItem('od-mahel-email',e);toast('E-mail salvo neste aparelho. Sincronização em preparação ⭐')};
+$('#mahel-email').value=localStorage.getItem('od-mahel-email')||'';
+$('#sino').onclick=()=>toast($('#sino-num').textContent==='0'?'Nada vencendo em 3 dias 🎉':'⚠️ '+$('#sino-num').textContent+' produto(s) vencendo em até 3 dias!');
+$('#pontos-info').onclick=()=>toast('500 pontos = 7 dias de MAHEL PREMIUM ⭐');
+$('#trocas-info').onclick=()=>toast('Chat só abre se a outra pessoa autorizar 💜');
+$('#btn-site').onclick=()=>window.open('https://vitinclout.github.io/olha-a-data/','_blank');
+$('#btn-mahel-site').onclick=()=>window.open('https://www.mahelsystems.com.br/','_blank');
+/* PWA */
+let instalarEv;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instalarEv=e;$('#instalar').style.display='flex'});
+$('#instalar').onclick=async()=>{if(instalarEv){instalarEv.prompt();await instalarEv.userChoice;$('#instalar').style.display='none'}};
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+/* prévia: ?tela=1..5 abre direto numa aba; ?demo=1 dados de exemplo só na prévia */
+const q=new URLSearchParams(location.search);
+if(q.get('demo')){const h=new Date(),f=d=>new Date(h.getTime()+d*864e5).toISOString().slice(0,10);
+  produtos=[{nome:'Tomate',validade:f(2)},{nome:'Leite',validade:f(5)},{nome:'Iogurte',validade:f(12)}];
+  trocas=[{item:'Maçã',data:h.toLocaleDateString('pt-BR')}];render()}
+if(q.get('tela')){$('#aceite-termos').checked=true;$('#btn-entrar').disabled=false;$('#btn-google').disabled=false;entrar();pager.style.scrollBehavior='auto';pager.scrollLeft=(+q.get('tela')-1)*pager.clientWidth}
+</script></body></html>

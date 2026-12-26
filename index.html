@@ -131,6 +131,9 @@ body{background:radial-gradient(900px 500px at 10% 0,#EDE9FE,transparent),radial
 header{background:rgba(11,18,48,.88);box-shadow:0 10px 40px rgba(11,18,48,.35)}
 .nav .logo-redonda{width:64px;animation:flutua 3.2s ease-in-out infinite}
 .qr-top-btn{background:linear-gradient(135deg,var(--lima),#22C55E)!important;color:#052E16!important;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(34,197,94,.45);animation:pulso 1.8s infinite}
+.nav-app-btn{background:#fff!important;color:#4C1D95!important;padding:10px 16px;border-radius:999px;font-weight:900;box-shadow:0 8px 24px rgba(255,255,255,.25)}
+.download-simples{max-width:520px;margin:0 auto;text-align:center;background:#fff;border-radius:26px;padding:30px 24px;box-shadow:0 16px 36px rgba(76,29,149,.12)}
+.download-simples .btn-download{display:inline-block;margin-top:16px;padding:16px 30px;border-radius:999px;background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff;font-weight:950;font-size:17px;box-shadow:0 14px 32px rgba(124,58,237,.4)}
 @keyframes flutua{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
 @keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 @keyframes desliza{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -198,7 +201,7 @@ header{background:rgba(11,18,48,.88);box-shadow:0 10px 40px rgba(11,18,48,.35)}
       <a href="#o-que-somos">O que somos</a>
       <a href="#baixe-o-app">Baixe o app</a>
       <a href="#use-pelo-site">Use pelo site</a>
-      <a href="#fale-conosco">Fale conosco</a><a class="qr-top-btn" href="#qr-notinha">📷 Ler QR da notinha</a>
+      <a href="#fale-conosco">Fale conosco</a><a class="nav-app-btn" href="app/">🌐 Usar pelo navegador</a><a class="qr-top-btn" href="#qr-notinha">📷 Ler QR da notinha</a>
     </nav>
   </div>
 </header>
@@ -389,13 +392,15 @@ header{background:rgba(11,18,48,.88);box-shadow:0 10px 40px rgba(11,18,48,.35)}
 <section id="baixe-o-app">
   <div class="wrap">
     <h2>Baixe o app</h2>
-    <p class="sub">O aplicativo Olha a Data está em preparação para Android e iPhone. Enquanto ele não chega às lojas, você já pode usar tudo pelo site, sem instalar nada.</p>
-    <div class="grid3">
-      <div class="card"><div class="ico">🤖</div><h3>Android</h3><p>Em preparação para a Google Play. Avisaremos aqui quando estiver disponível.</p></div>
-      <div class="card"><div class="ico">🍎</div><h3>iPhone</h3><p>Em preparação para a App Store. Avisaremos aqui quando estiver disponível.</p></div>
-      <div class="card"><div class="ico">🌐</div><h3>Use pelo site agora</h3><p>Sem baixar nada: abra o Olha a Data no navegador e comece a controlar suas validades.</p><p style="margin-top:12px"><a class="btn btn-roxo" href="#use-pelo-site">Use pelo site</a></p></div>
+    <p class="sub">Simples assim: baixe o app Android ou use direto pelo navegador, sem instalar nada.</p>
+    <div class="download-simples">
+      <div class="ico" style="font-size:44px">📱</div>
+      <h3>Olha a Data para Android</h3>
+      <p>Versão 1.0.3 · arquivo APK</p>
+      <a class="btn-download" href="downloads/olha-a-data-v1.0.3.apk" download>⬇️ Baixar o app</a>
+      <p style="margin-top:16px"><a href="app/" style="font-weight:900;color:#6D28D9">🌐 Usar pelo navegador</a></p>
+      <p style="margin-top:10px;font-size:13px;color:var(--muted)">iPhone: toque em “Usar pelo navegador” e depois em “Adicionar à tela inicial”.</p>
     </div>
-    <div class="aviso"><b>Dica:</b> no celular, toque em “Adicionar à tela inicial” no navegador para deixar o Olha a Data como um app na sua tela.</div>
   </div>
 </section>
 
