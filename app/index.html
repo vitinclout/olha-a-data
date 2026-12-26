@@ -350,7 +350,7 @@ $('#aceitar-termos').onclick=()=>{$('#aceite-termos').checked=true;sincronizarAc
 $('#btn-entrar').onclick=entrar;
 /* Login Google via Supabase Auth (OAuth + PKCE). A chave pública/anon é própria
    para o navegador; nunca colocar service_role aqui. */
-const OAUTH={supabaseUrl:'https://ebbdcstpmmlvzpmdhdfk.supabase.co',anonKey:'',redirectTo:location.origin+location.pathname};
+const OAUTH={supabaseUrl:'https://ebbdcstpmmlvzpmdhdfk.supabase.co',anonKey:'sb_publishable_K9ZzwMwWiYSjwKvk4Z2uYg_FFRTAHxC',redirectTo:location.protocol.startsWith('http')?location.origin+location.pathname:'https://vitinclout.github.io/olha-a-data/app/'};
 const b64url=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function loginGoogle(){
   if(!$('#aceite-termos').checked)return toast('Aceite os Termos de Uso para continuar 📄');
