@@ -1,118 +1,218 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Olha a Data — Painel Admin</title><link rel="icon" href="favicon.png">
+<title>Olha a Data — Painel Master</title><link rel="icon" href="logo-app.png">
 <style>
-:root{--roxo:#7C3AED;--roxo2:#A855F7;--azul:#0B1230;--azul2:#16215C;--fundo:#F6F2FF;--texto:#1E1B33;--muted:#5B5570;--verde:#16A34A;--amarelo:#D97706;--vermelho:#DC2626;--linha:#E4DCF7}
-*{box-sizing:border-box;margin:0;padding:0}body{overflow-x:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto)}
-a{color:var(--roxo);text-decoration:none}button,input,select{font:inherit}
-header{background:linear-gradient(135deg,var(--azul),var(--azul2) 55%,#4C1D95);color:#fff;padding:18px 0}
-.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
-.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.top img{width:58px;height:auto}
-.top h1{font-size:24px}.top small{display:block;color:#C4B5FD;font-weight:700;letter-spacing:.04em}
-.badge{margin-left:auto;background:#F59E0B;color:#111;font-weight:900;padding:6px 12px;border-radius:999px;font-size:13px}
-nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-nav.tabs button{background:#fff;border:2px solid var(--linha);padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer;color:var(--texto)}
-nav.tabs button.on{background:var(--roxo);border-color:var(--roxo);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px;margin-bottom:18px}
+:root{--roxo:#7C3AED;--roxo2:#A855F7;--roxo3:#4C1D95;--azul:#0B1230;--azul2:#16215C;--fundo:#F6F2FF;--texto:#1E1B33;--muted:#4B4566;--verde:#16A34A;--amarelo:#F59E0B;--vermelho:#DC2626;--linha:#E4DCF7}
+*{box-sizing:border-box;margin:0;padding:0}html,body{max-width:100%;overflow-x:hidden}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);overflow-x:hidden}
+a{color:var(--roxo);text-decoration:none}button,input,select,textarea{font:inherit}
+.layout{display:flex;min-height:100vh}.layout>*{min-width:0}
+/* Sidebar — mesmo conceito do Central Control MAHEL, identidade Olha */
+aside{overflow:hidden;width:248px;flex:0 0 248px;background:linear-gradient(180deg,var(--azul),var(--azul2) 55%,var(--roxo3));color:#fff;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+aside .brand{text-align:center;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.18)}
+aside .brand img{width:128px;max-width:80%;height:auto;filter:drop-shadow(0 6px 18px rgba(168,85,247,.45))}
+aside .brand h1{font-size:17px;letter-spacing:.06em;margin-top:8px}
+aside .brand small{color:#C4B5FD;font-weight:800;letter-spacing:.14em;font-size:11px}
+nav.menu{max-width:100%;margin-top:18px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+nav.menu button{display:flex;align-items:center;gap:10px;background:transparent;border:0;color:#EDE9FE;text-align:left;padding:11px 13px;border-radius:13px;font-weight:800;cursor:pointer;font-size:15px}
+nav.menu button:hover{background:rgba(255,255,255,.10)}
+nav.menu button.on{background:linear-gradient(135deg,var(--roxo2),var(--roxo));color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.45)}
+nav.menu .tag{margin-left:auto;background:var(--amarelo);color:#111;font-size:10px;font-weight:950;padding:2px 8px;border-radius:999px}
+aside .who{margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);font-size:13px}
+aside .who b{display:block;font-size:14px}aside .who span{color:#C4B5FD}
+main{overflow:hidden;flex:1;min-width:0;padding:26px 28px 48px;max-width:1180px;margin:0 auto;width:100%}
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+header.top h2{font-size:27px}header.top p{color:var(--muted);font-size:14px;width:100%}
+.badge{background:var(--amarelo);color:#111;font-weight:950;padding:7px 14px;border-radius:999px;font-size:12px;letter-spacing:.04em}
+.aviso{background:#FFFBEB;border:2px solid var(--amarelo);border-radius:16px;padding:14px 16px;margin-bottom:20px;font-size:14px;line-height:1.5}
+section.panel{display:none}section.panel.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:14px;margin-bottom:18px}
 .card{min-width:0;background:#fff;border:1px solid var(--linha);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(76,29,149,.06)}
-.card h3{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.big{font-size:34px;font-weight:950;margin:6px 0 2px}.sub{color:var(--muted);font-size:14px}
-section.panel{display:none}section.panel.on{display:block}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden}
-th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--linha);font-size:14px}
-th{background:#EDE9FE}.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:12px}
-.free{background:#E0E7FF;color:#3730A3}.prem{background:#FEF3C7;color:#92400E}.ok{background:#DCFCE7;color:#166534}.wait{background:#FEF3C7;color:#92400E}.demo{background:#FCE7F3;color:#9D174D}
-.aviso{background:#FFFBEB;border:2px solid #F59E0B;border-radius:16px;padding:14px 16px;margin:18px 0;font-size:14px}
-label{display:block;font-weight:800;margin:12px 0 6px;font-size:14px}
-input,select{width:100%;padding:11px 12px;border:2px solid var(--linha);border-radius:12px;background:#fff}
+.card h3{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.big{font-size:34px;font-weight:950;margin:6px 0 2px}.sub{color:var(--muted);font-size:14px;line-height:1.45}
+.card.hero{background:linear-gradient(135deg,var(--azul2),var(--roxo3) 60%,var(--roxo));color:#fff;border:0}
+.card.hero h3,.card.hero .sub{color:#DDD6FE}
+.tblwrap{overflow-x:auto;background:#fff;border:1px solid var(--linha);border-radius:18px;box-shadow:0 8px 24px rgba(76,29,149,.06)}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--linha);font-size:14px;vertical-align:middle}
+th{background:#EDE9FE;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:850;font-size:12px;white-space:nowrap}
+.free{background:#E0E7FF;color:#3730A3}.prem{background:#FEF3C7;color:#92400E}.ok{background:#DCFCE7;color:#166534}
+.wait{background:#FEF3C7;color:#92400E}.demo{background:#FCE7F3;color:#9D174D}.super{background:linear-gradient(135deg,var(--roxo2),var(--roxo));color:#fff}
+.adminp{background:#EDE9FE;color:var(--roxo3)}.suporte{background:#E0F2FE;color:#075985}.off{background:#FEE2E2;color:#991B1B}
+label{display:block;font-weight:850;margin:14px 0 6px;font-size:14px}
+input,select,textarea{width:100%;padding:11px 12px;border:2px solid var(--linha);border-radius:12px;background:#fff}
 .btn{background:linear-gradient(135deg,var(--roxo2),var(--roxo));color:#fff;border:0;padding:12px 20px;border-radius:14px;font-weight:900;cursor:pointer;margin-top:14px}
+.btn.ghost{background:#fff;color:var(--roxo);border:2px solid var(--linha)}
+.btn.sm{padding:7px 13px;font-size:13px;margin-top:0;border-radius:10px}
 .bar{height:14px;background:#EDE9FE;border-radius:999px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--roxo2),var(--roxo))}
-footer{color:var(--muted);font-size:13px;padding:28px 0 40px}
-@media(max-width:640px){th,td{padding:9px 8px;font-size:13px}.big{font-size:28px}.grid{grid-template-columns:1fr 1fr}.top h1{font-size:19px}.badge{margin-left:0}}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.switch{position:relative;width:52px;height:30px;flex:0 0 52px}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:2;margin:0}
+.switch i{position:absolute;inset:0;background:#D6CFF0;border-radius:999px;transition:.2s}
+.switch i:after{content:"";position:absolute;width:24px;height:24px;background:#fff;border-radius:50%;top:3px;left:3px;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.switch input:checked+i{background:var(--verde)}.switch input:checked+i:after{left:25px}
+.search{max-width:340px;margin-bottom:14px}
+.log{font-size:14px;line-height:1.9}.log b{color:var(--roxo3)}
+footer{color:var(--muted);font-size:13px;padding:26px 0 0}
+@media(max-width:820px){
+ .layout{flex-direction:column}
+ aside{width:100%;flex:none;height:auto;position:static;padding:16px 14px 12px}
+ aside .brand img{width:104px}aside .who{display:none}
+ nav.menu{flex-direction:row;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+ nav.menu button{white-space:nowrap;padding:10px 14px;font-size:14px}
+ main{padding:20px 16px 40px}header.top h2{font-size:22px}
+ .grid{grid-template-columns:1fr 1fr}.big{font-size:27px}
+}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:14px}}
 </style></head><body>
-<header><div class="wrap top"><img src="logo-transparente.png" alt="Olha a Data">
-<div><h1>Painel Admin — Olha a Data</h1><small>VOCÊ NA FRENTE · CRIADO POR VICTOR COSTA ALVES</small></div>
-<span class="badge">DEMO — SEM BACKEND AINDA</span></div></header>
-<main class="wrap">
-<div class="aviso"><strong>Honesto:</strong> este painel ainda não tem servidor/contas reais. Métricas marcadas <span class="pill demo">DEMO</span> são exemplos. Os números “neste aparelho” são reais, lidos dos dados salvos neste navegador. Nada aqui cobra, publica ou altera o site para outros visitantes.</div>
-<nav class="tabs" id="tabs">
-<button data-p="visao" class="on">📊 Visão geral</button><button data-p="usuarios">👥 Usuários</button>
-<button data-p="planos">💎 Planos</button><button data-p="anuncios">📣 Anúncios</button>
-<button data-p="trocas">⇄ Trocas</button><button data-p="pontos">⭐ Pontos</button><button data-p="config">⚙️ Config</button>
-</nav>
+<div class="layout">
+<aside>
+  <div class="brand"><img src="logo-app.png" alt="Olha a Data">
+  <h1>PAINEL MASTER</h1><small>VOCÊ NA FRENTE</small></div>
+  <nav class="menu" id="menu">
+    <button data-p="visao" class="on">📊 Visão geral</button>
+    <button data-p="usuarios">👥 Usuários</button>
+    <button data-p="planos">💎 Planos e preços</button>
+    <button data-p="pagamentos">💳 Pagamentos</button>
+    <button data-p="trocas">⇄ Trocas e pontos</button>
+    <button data-p="conteudo">💡 Dicas e conteúdo</button>
+    <button data-p="anuncios">📣 Anúncios</button>
+    <button data-p="avisos">🔔 Avisos no app</button>
+    <button data-p="auditoria">🛡️ Auditoria</button>
+    <button data-p="config">⚙️ Configurações</button>
+  </nav>
+  <div class="who"><b>Victor Costa Alves</b><span>SUPER ADMIN · fundador</span></div>
+</aside>
+
+<main>
+<header class="top"><h2 id="titulo">Visão geral</h2><span class="badge">PAINEL MASTER — SEM BACKEND AINDA</span>
+<p>Mesmo conceito do Central Control da MAHEL (usuários, planos, pagamentos, avisos, auditoria), com o layout do Olha a Data.</p></header>
+
+<div class="aviso"><strong>Honesto:</strong> este painel está <strong>publicado</strong>, mas ainda sem servidor ligado. Os números reais hoje são <strong>0</strong> (sem contas, sem cobrança, AdSense em análise). Linhas marcadas <span class="pill demo">EXEMPLO</span> são só para mostrar como vai ficar. Nada aqui cobra, publica ou altera o site/app para visitantes.</div>
 
 <section class="panel on" id="visao"><div class="grid">
+<div class="card hero"><h3>Receita total</h3><div class="big">R$ 0,00</div><p class="sub">Premium em preparação · AdSense US$ 0</p></div>
 <div class="card"><h3>Usuários cadastrados</h3><div class="big">0</div><p class="sub">Contas reais ainda não existem</p></div>
-<div class="card"><h3>Premium pagantes</h3><div class="big">0</div><p class="sub">Cobrança em preparação · R$ 0</p></div>
-<div class="card"><h3>Receita de anúncios</h3><div class="big">R$ 0</div><p class="sub">AdSense: Preparando (revisão pedida)</p></div>
-<div class="card"><h3>Itens neste aparelho</h3><div class="big" id="m-itens">–</div><p class="sub">Real · despensa salva aqui</p></div>
-<div class="card"><h3>Pontos neste aparelho</h3><div class="big" id="m-pontos">–</div><p class="sub">Real · meta 500 = 7 dias MAHEL PREMIUM</p></div>
-<div class="card"><h3>Economia neste aparelho</h3><div class="big" id="m-economia">–</div><p class="sub">Real · soma do botão “Usei”</p></div>
+<div class="card"><h3>Premium pagantes</h3><div class="big">0</div><p class="sub">Cobrança ainda não ativa</p></div>
+<div class="card"><h3>Trocas confirmadas</h3><div class="big">0</div><p class="sub">Vizinhos reais: próxima etapa</p></div>
+<div class="card"><h3>Pontos emitidos</h3><div class="big">0</div><p class="sub">5 pts/troca · 500 = 7 dias MAHEL PREMIUM</p></div>
+<div class="card"><h3>Itens neste aparelho</h3><div class="big" id="m-itens">–</div><p class="sub">Real · despensa salva neste navegador</p></div>
 </div>
-<div class="card"><h3>Meta de pontos (neste aparelho)</h3><div class="bar"><i id="m-barra" style="width:0%"></i></div><p class="sub" id="m-faltam"></p></div>
+<div class="card"><h3>Próximos passos para virar painel de verdade</h3>
+<p class="sub" style="margin-top:8px;line-height:1.8">1. Ligar no Supabase próprio do Olha a Data (contas + tabelas + RLS)<br>
+2. Papéis no servidor: SUPER ADMIN / ADMIN / SUPORTE (igual MAHEL)<br>
+3. Ativar cobrança Premium e só então mostrar receita real<br>
+4. Ligar este painel ao Supabase próprio do Olha a Data (contas, tabelas, RLS e papéis no servidor)</p></div>
 </section>
 
-<section class="panel" id="usuarios"><table><tr><th>Usuário</th><th>Plano</th><th>Pontos</th><th>Status</th></tr>
-<tr><td>Victor Costa Alves (admin)</td><td><span class="pill prem">PREMIUM</span></td><td id="u-pontos">–</td><td><span class="pill ok">Você</span></td></tr>
-<tr><td>Exemplo — Maria <span class="pill demo">DEMO</span></td><td><span class="pill free">FREE</span></td><td>120</td><td><span class="pill wait">Exemplo</span></td></tr>
-<tr><td>Exemplo — João <span class="pill demo">DEMO</span></td><td><span class="pill prem">PREMIUM</span></td><td>505</td><td><span class="pill wait">Exemplo</span></td></tr>
-</table><p class="sub" style="margin-top:10px">Usuários reais aparecem aqui quando contas/servidor forem ativados.</p></section>
+<section class="panel" id="usuarios">
+<input class="search" id="busca" type="search" placeholder="🔎 Buscar usuário (exemplo de filtro)">
+<div class="tblwrap"><table id="tab-usuarios"><tr><th>Usuário</th><th>Papel</th><th>Plano</th><th>Pontos</th><th>Status</th><th>Ações</th></tr>
+<tr><td><b>Victor Costa Alves</b><br><span class="sub">fundador</span></td><td><span class="pill super">SUPER ADMIN</span></td><td><span class="pill prem">PREMIUM</span></td><td id="u-pontos">–</td><td><span class="pill ok">Você</span></td><td>—</td></tr>
+<tr><td>Maria <span class="pill demo">EXEMPLO</span></td><td><span class="pill suporte">USUÁRIO</span></td><td><span class="pill free">FREE</span></td><td>120</td><td><span class="pill wait">Exemplo</span></td><td><button class="btn sm ghost" onclick="demoAcao('Mudar plano')">Plano</button></td></tr>
+<tr><td>João <span class="pill demo">EXEMPLO</span></td><td><span class="pill adminp">ADMIN</span></td><td><span class="pill prem">PREMIUM</span></td><td>505</td><td><span class="pill wait">Exemplo</span></td><td><button class="btn sm ghost" onclick="demoAcao('Mudar papel')">Papel</button></td></tr>
+</table></div>
+<p class="sub" style="margin-top:12px">Só o SUPER ADMIN muda plano/papel (regra igual à MAHEL). Usuários reais aparecem quando contas/servidor forem ativados.</p>
+</section>
 
 <section class="panel" id="planos"><div class="grid">
 <div class="card"><h3>Free</h3><div class="big">R$ 0</div><p class="sub">Alertas de validade · Dica do dia · Lista de compras · Troca com vizinhos e pontos · Com anúncios</p></div>
 <div class="card"><h3>Premium <span class="pill wait">EM PREPARAÇÃO</span></h3><div class="big" id="preco-view">R$ 9,90<small style="font-size:16px">/mês</small></div>
 <p class="sub">Sem anúncios · Alertas avançados · Despensa da família · Leitura da nota sem limite · Relatório de economia</p>
-<label>Preço planejado (R$/mês) — só neste aparelho</label><input id="preco" type="number" step="0.10" min="0" value="9.90">
-<button class="btn" id="salvar-preco">Salvar preço demo</button></div></div></section>
+<label>Preço planejado (R$/mês) — só nesta prévia</label><input id="preco" type="number" step="0.10" min="0" value="9.90">
+<button class="btn" id="salvar-preco">Salvar preço (prévia)</button></div>
+</div></section>
 
-<section class="panel" id="anuncios"><table><tr><th>Espaço</th><th>Rede</th><th>Status</th><th>Receita</th></tr>
-<tr><td>Topo / meio / rodapé (3 espaços)</td><td>Google AdSense</td><td><span class="pill wait">Preparando — revisão pedida</span></td><td>R$ 0</td></tr>
-<tr><td>Parceiros / afiliados</td><td>Direto</td><td><span class="pill wait">Em preparação</span></td><td>R$ 0</td></tr></table>
-<p class="sub" style="margin-top:10px">Anúncios reais só após aprovação do Google. Placeholders identificados no site até lá.</p></section>
+<section class="panel" id="pagamentos">
+<div class="grid">
+<div class="card"><h3>Recebido (real)</h3><div class="big">R$ 0,00</div><p class="sub">Nenhum pagamento ainda</p></div>
+<div class="card"><h3>Assinaturas ativas</h3><div class="big">0</div><p class="sub">Premium sem cobrança ativa</p></div>
+<div class="card"><h3>Provedor</h3><div class="big" style="font-size:22px;padding-top:8px">A definir</div><p class="sub">Pix/cartão na ativação do Premium</p></div>
+</div>
+<div class="tblwrap"><table><tr><th>Data</th><th>Usuário</th><th>Valor</th><th>Status</th></tr>
+<tr><td colspan="4" class="sub">Nenhum pagamento registrado. Quando a cobrança ativar, cada pagamento confirmado aparece aqui (aprovado em verde, recusado em vermelho).</td></tr>
+</table></div></section>
 
-<section class="panel" id="trocas"><table><tr><th>Troca</th><th>Item</th><th>Pontos</th><th>Status</th></tr>
-<tr><td>Exemplo <span class="pill demo">DEMO</span></td><td>Iogurte natural</td><td>+5</td><td><span class="pill ok">Confirmada</span></td></tr>
-<tr><td>Exemplo <span class="pill demo">DEMO</span></td><td>Banana prata</td><td>+5</td><td><span class="pill wait">Combinando no chat</span></td></tr></table>
-<p class="sub" style="margin-top:10px">Trocas reais entre vizinhos precisam de contas/localização (próxima etapa). No site, o chat é simulado.</p></section>
-
-<section class="panel" id="pontos"><div class="grid">
-<div class="card"><h3>Por troca confirmada</h3><div class="big">5 pts</div><p class="sub">Regra atual do site</p></div>
+<section class="panel" id="trocas"><div class="grid">
+<div class="card"><h3>Por troca confirmada</h3><div class="big">5 pts</div><p class="sub">Regra atual</p></div>
 <div class="card"><h3>Resgate</h3><div class="big">500 pts</div><p class="sub">= 7 dias grátis de MAHEL PREMIUM</p></div>
-<div class="card"><h3>Seu saldo aqui</h3><div class="big" id="p-saldo">–</div><p class="sub">Real · neste aparelho</p></div></div>
-<p class="sub">Anti-fraude planejado: ponto só com os dois confirmando, limite por dia e nada de trocar sempre com a mesma pessoa.</p></section>
+<div class="card"><h3>Seu saldo neste aparelho</h3><div class="big" id="p-saldo">–</div><p class="sub">Real · salvo neste navegador</p></div>
+</div>
+<div class="card"><h3>Meta de pontos (neste aparelho)</h3><div class="bar"><i id="m-barra" style="width:0%"></i></div><p class="sub" id="m-faltam"></p></div>
+<div class="tblwrap" style="margin-top:14px"><table><tr><th>Troca</th><th>Item</th><th>Pontos</th><th>Status</th></tr>
+<tr><td>Exemplo <span class="pill demo">EXEMPLO</span></td><td>Iogurte natural</td><td>+5</td><td><span class="pill ok">Confirmada</span></td></tr>
+<tr><td>Exemplo <span class="pill demo">EXEMPLO</span></td><td>Banana prata</td><td>+5</td><td><span class="pill wait">Combinando no chat</span></td></tr>
+</table></div>
+<p class="sub" style="margin-top:12px">Chat só abre se a outra pessoa autorizar. Anti-fraude planejado: ponto só com os dois confirmando e limite por dia.</p>
+</section>
 
-<section class="panel" id="config"><div class="card"><h3>Configurações demo</h3>
+<section class="panel" id="conteudo"><div class="card">
+<h3>Dica do dia (prévia)</h3>
+<label>Texto da dica</label><textarea id="dica" rows="3">Confira a validade antes de guardar: o que vence primeiro fica na frente da geladeira.</textarea>
+<button class="btn" onclick="demoAcao('Publicar dica')">Salvar dica (prévia)</button>
+<p class="sub" style="margin-top:10px">Na versão real, a dica salva aqui aparece no site/app para todos.</p></div></section>
+
+<section class="panel" id="anuncios">
+<div class="tblwrap"><table><tr><th>Espaço</th><th>Rede</th><th>Status</th><th>Receita</th></tr>
+<tr><td>Site/app (Auto Ads)</td><td>Google AdSense</td><td><span class="pill wait">Preparando — em análise</span></td><td>US$ 0,00</td></tr>
+<tr><td>Parceiros / afiliados</td><td>Direto</td><td><span class="pill wait">Em preparação</span></td><td>R$ 0</td></tr>
+</table></div>
+<p class="sub" style="margin-top:12px">Anúncios reais só após aprovação do Google. Premium (quando ativo) remove anúncios.</p></section>
+
+<section class="panel" id="avisos"><div class="card">
+<h3>Aviso de manutenção / recado no app (prévia)</h3>
+<label>Texto do aviso</label><textarea id="aviso-txt" rows="3" placeholder="Ex.: Hoje às 22h faremos uma manutenção rápida."></textarea>
+<div class="row" style="margin-top:14px"><span class="switch"><input type="checkbox" id="aviso-on"><i></i></span>
+<span class="sub">Mostrar aviso no app/site</span></div>
+<button class="btn" onclick="demoAcao('Salvar aviso')">Salvar aviso (prévia)</button>
+<p class="sub" style="margin-top:10px">Igual ao Central Control da MAHEL: você escreve aqui e o aviso aparece para os usuários. Sem backend ligado, ainda não publica nada.</p></div></section>
+
+<section class="panel" id="auditoria"><div class="card">
+<h3>Registro de ações (prévia)</h3>
+<p class="log" style="margin-top:10px">
+<b>Hoje</b> · Painel Master publicado em /admin (sem backend ainda)<br>
+<b>Regra</b> · Só SUPER ADMIN muda plano e papel<br>
+<b>Regra</b> · SUPORTE não vê dados financeiros dos usuários<br>
+<b>Regra</b> · Toda ação real fica registrada aqui com data e autor</p>
+<p class="sub" style="margin-top:10px">Logs reais começam quando o painel ligar no servidor.</p></div></section>
+
+<section class="panel" id="config"><div class="card">
+<h3>Configurações (prévia)</h3>
 <label>Nome do app</label><input value="Olha a Data">
 <label>Slogan</label><input value="Você na frente">
 <label>WhatsApp oficial</label><input value="(21) 98020-1557">
 <label>E-mail</label><input value="mahelsystems@gmail.com">
-<button class="btn" id="salvar-config">Salvar neste aparelho</button>
-<p class="sub" id="config-msg" style="margin-top:10px"></p></div></section>
-<footer>Olha a Data · Painel demo sem backend · <a href="./">Voltar ao site</a> · <a href="https://www.mahelsystems.com.br/">MAHEL SYSTEMS</a></footer>
-</main>
+<button class="btn" onclick="demoAcao('Salvar configurações')">Salvar (prévia)</button>
+<p class="sub" style="margin-top:10px">Na versão real, salvar aqui atualiza site e app.</p></div></section>
+
+<footer>Olha a Data · Painel Master (sem backend ainda) · Criado por Victor Costa Alves · <a href="./">Site</a> · <a href="https://www.mahelsystems.com.br/">MAHEL SYSTEMS</a></footer>
+</main></div>
 <script>
-var S={itens:[],lista:[],pontos:0,economia:0};
+var titulos={visao:"Visão geral",usuarios:"Usuários",planos:"Planos e preços",pagamentos:"Pagamentos",trocas:"Trocas e pontos",conteudo:"Dicas e conteúdo",anuncios:"Anúncios",avisos:"Avisos no app",auditoria:"Auditoria",config:"Configurações"};
+document.getElementById("menu").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll("#menu button").forEach(function(x){x.classList.toggle("on",x===b)});
+  document.querySelectorAll("section.panel").forEach(function(x){x.classList.toggle("on",x.id===b.dataset.p)});
+  document.getElementById("titulo").textContent=titulos[b.dataset.p]||"Painel Master";
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+function demoAcao(o){alert(o+": backend ainda não ligado, nada foi alterado de verdade.");}
+var S={itens:[],pontos:0};
 try{var raw=localStorage.getItem("olha-a-data-v1");if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
-function brl(v){return "R$ "+Number(v||0).toFixed(2).replace(".",",")}
 document.getElementById("m-itens").textContent=(S.itens||[]).length;
-document.getElementById("m-pontos").textContent=S.pontos||0;
 document.getElementById("u-pontos").textContent=S.pontos||0;
 document.getElementById("p-saldo").textContent=(S.pontos||0)+" pts";
-document.getElementById("m-economia").textContent=brl(S.economia);
-var pct=Math.min(100,(S.pontos||0)/500*100);
-document.getElementById("m-barra").style.width=pct+"%";
+document.getElementById("m-barra").style.width=Math.min(100,(S.pontos||0)/500*100)+"%";
 document.getElementById("m-faltam").textContent=(S.pontos>=500)?"Meta batida: 7 dias de MAHEL PREMIUM.":"Faltam "+(500-(S.pontos||0))+" pontos para 7 dias de MAHEL PREMIUM.";
-document.getElementById("tabs").addEventListener("click",function(e){
-  var b=e.target.closest("button");if(!b)return;
-  document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
-  document.querySelectorAll("section.panel").forEach(function(x){x.classList.toggle("on",x.id===b.dataset.p)});
-});
-try{var p=localStorage.getItem("olha-a-data-admin-preco");if(p){document.getElementById("preco").value=p;
-document.getElementById("preco-view").innerHTML=brl(p)+'<small style="font-size:16px">/mês</small>';}}catch(e){}
-document.getElementById("salvar-preco").onclick=function(){var v=document.getElementById("preco").value;
-try{localStorage.setItem("olha-a-data-admin-preco",v)}catch(e){}
-document.getElementById("preco-view").innerHTML=brl(v)+'<small style="font-size:16px">/mês</small>';alert("Preço demo salvo neste aparelho.");};
-document.getElementById("salvar-config").onclick=function(){
-document.getElementById("config-msg").textContent="Salvo neste aparelho (demo — não altera o site para visitantes).";};
+function brl(v){return "R$ "+Number(v||0).toFixed(2).replace(".",",")}
+document.getElementById("salvar-preco").onclick=function(){
+  document.getElementById("preco-view").innerHTML=brl(document.getElementById("preco").value)+'<small style="font-size:16px">/mês</small>';
+  demoAcao("Salvar preço");};
+document.getElementById("busca").addEventListener("input",function(){
+  var q=this.value.toLowerCase();
+  document.querySelectorAll("#tab-usuarios tr").forEach(function(tr,i){
+    if(i===0)return;tr.style.display=tr.textContent.toLowerCase().includes(q)?"":"none";});});
 </script></body></html>
